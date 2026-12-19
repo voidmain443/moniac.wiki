@@ -11,7 +11,13 @@ The state on 19 December 2026. Change this page whenever the state changes.
 | `phase-1` | 0.2.0: the ten tasks of phase 1, two rounds of fixes, the release preparation and this round of documentation |
 | Documentation site | The contents of `main`, so it still describes 0.1.0 |
 
-The last full check of `phase-1` passed: 1576 tests with 94% coverage, every rule of the specification, 47 conformance models with no regression, the practice notebooks, the lowest supported versions and both documentation sites. CI passed on Linux, macOS and Windows.
+The last full check of `phase-1` passed: 1576 tests with 94% coverage, every rule of the specification, 47 conformance models with no regression, the practice notebooks, the lowest supported versions and both documentation sites. CI passed on Linux, macOS and Windows, except for the job that downloads data from outside services.
+
+## Known problem: FRED
+
+On 19 December 2026 FRED answered every program that asked for a download with 403 (Access Denied), so `mn.data.fred` fails in 0.1.0 as well as in 0.2.0. Two days earlier it worked. The World Bank connector still works.
+
+If FRED still refuses when 0.2.0 is due, move `mn.data.fred` to FRED's official API, which needs a free key, and correct the pages that say FRED needs no key. Until then, download a series with a browser and read the file with pandas, as the [calibration guide](https://github.com/voidmain443/moniac/blob/phase-1/docs/en/howto/calibrate.md) explains.
 
 ## What 0.2.0 adds
 
@@ -26,7 +32,7 @@ The [changelog](https://github.com/voidmain443/moniac/blob/phase-1/CHANGELOG.md)
 
 ## Waiting for a decision
 
-1. The release of 0.2.0. [Releasing](Releasing) has the steps. Until then `pip install moniac` installs 0.1.0.
+1. The release of 0.2.0. [Releasing](Releasing) has the steps; check first whether FRED answers again. Until then `pip install moniac` installs 0.1.0.
 2. The start of phase 2. T10 (named dimensions), T12 (XMILE), T50 (practice in the browser) and T05 (diagram code) can start side by side. The [Roadmap](Roadmap) explains the order.
 
 ## Small follow-ups

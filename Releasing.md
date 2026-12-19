@@ -20,6 +20,8 @@ Version 0.2.0 is on the branch `phase-1`. What is left:
    gh workflow run ci.yml --ref phase-1
    ```
 
+   The `network` job fails while FRED refuses programs. [Status and next steps](Status-and-Next-Steps) says what to do about it.
+
 3. Move `main` forward. It has nothing that `phase-1` lacks, so this is a fast-forward:
 
    ```
