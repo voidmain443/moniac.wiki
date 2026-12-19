@@ -48,7 +48,7 @@ Prepare the version on a branch: the number in `src/moniac/_version.py` and `CIT
 
 ## Settings
 
-| | |
+| Service | Setting |
 |---|---|
 | PyPI | Trusted publisher: project `moniac`, owner `voidmain443`, repository `moniac`, workflow `release.yml`, environment `pypi`. No token is stored anywhere |
 | TestPyPI | Not set up. Running the Release workflow by hand needs a trusted publisher there, with the environment `testpypi` |

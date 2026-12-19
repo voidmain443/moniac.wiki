@@ -4,32 +4,32 @@ Design decisions up to version 0.2.0. The Korean design document keeps them with
 
 ## Direction, 16 December 2026
 
-| | Decision | Reason or effect |
+| # | Decision | Reason or effect |
 |---|---|---|
 | 1 | NumPy stays the reference engine and JAX becomes an optional one. No core in Rust | Speed is not the bottleneck, and a Python core stays open to researchers who know only Python |
 | 2 | xarray is optional | Inside moniac, dimensions are NumPy axes with names |
-| 3 | pandas is the default result; `mn.options` switches to polars | |
+| 3 | pandas is the default result; `mn.options` switches to polars | Any tool that reads pandas can use the results directly |
 | 4 | SD-Markdown is a modelling language equal to the Python API, with brackets for dimensions | Models are read and shared as documents |
 | 5 | Economics, classic teaching models and system archetypes in the core; research models of other fields in extension packages | Each field can look after its own models |
 | 6 | `seed` becomes `rng` before 1.0 | [SPEC 7](https://scientific-python.org/specs/spec-0007/) of Scientific Python |
 | 7 | `.mdl` is import only, XMILE is the exchange format, and moniac's specification defines what a model means | Vensim is treated as the previous generation of tools |
-| 8 | Documentation under CC BY 4.0; code and notebooks under MIT | |
-| 9 | Narwhals does not become a required dependency | |
+| 8 | Documentation under CC BY 4.0; code and notebooks under MIT | With attribution, courses and papers can reuse the documentation |
+| 9 | Narwhals does not become a required dependency | Tables of other libraries are converted with their own `to_pandas()` |
 
 ## End of phase 1, 17 December 2026
 
-| | Decision | Reason or effect |
+| # | Decision | Reason or effect |
 |---|---|---|
 | 10 | The standard Korean terms are 정상 상태, 타임스텝, 고유값 and 초기값; Korean messages use 합니다체 | One term for one concept across messages, docs and charts |
 | 11 | A result's `model` is the model of its run; for a calibration, the copy with the fitted values | As in 0.1.0 |
-| 12 | The polars option applies to the results your code receives; tables inside result objects stay pandas. `seed=None` gives fresh random numbers | |
+| 12 | The polars option applies to the results your code receives; tables inside result objects stay pandas. `seed=None` gives fresh random numbers | Code inside moniac always gets pandas |
 | 13 | Infinity is written `INF` in model files; NaN constants are refused | As in XMILE |
-| 14 | `dt_test` refuses adaptive solvers, and `TableLike` stays in `moniac.core.frames` | |
-| 15 | The provisional rules of specification 0.1 stay in 0.2 and are settled against XMILE before 1.0 | |
-| 16 | The grammar in the specification is the reference, and the parser follows it | |
-| 17 | 0.2.0 follows the second round of fixes, and phase 2 follows 0.2.0 | |
+| 14 | `dt_test` refuses adaptive solvers, and `TableLike` stays in `moniac.core.frames` | An adaptive solver chooses its own steps, so a test that makes `dt` smaller does not fit it |
+| 15 | The provisional rules of specification 0.1 stay in 0.2 and are settled against XMILE before 1.0 | The open questions in the specification list the alternatives |
+| 16 | The grammar in the specification is the reference, and the parser follows it | Where the two differed, the parser was fixed |
+| 17 | 0.2.0 follows the second round of fixes, and phase 2 follows 0.2.0 | Phase 2 starts from a released version |
 | 18 | A syntax error is reported when the model is read, with its line in `EquationError.line` | Before, it appeared at the first run |
-| 19 | `INF` is a reserved name. Lookup points, data and settings take numbers only, with `1e309` for infinity | |
+| 19 | `INF` is a reserved name. Lookup points, data and settings take numbers only, with `1e309` for infinity | A variable called INF needs another name |
 | 20 | The parser refuses notation outside the grammar, such as hexadecimal numbers. The Vensim reader still drops the reference points that Vensim's graph editor keeps in a lookup's range | Files from Vensim read as before |
 | 21 | Logarithms, `EXP`, powers and trigonometric functions may differ in the last digits from one platform to another | Each platform has its own math library |
 | 22 | ruff's preview rule PLW1514 stops code that opens a file without naming its encoding | Such code breaks on Windows |

@@ -4,7 +4,7 @@ The state on 19 December 2026. Change this page whenever the state changes.
 
 ## Where things are
 
-| | |
+| Place | Contents |
 |---|---|
 | PyPI | 0.1.0, published on 15 December 2026 |
 | `main` | 0.1.0 and the plan for 1.0 |

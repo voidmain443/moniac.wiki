@@ -8,7 +8,7 @@ This wiki is about the project itself: where it is going, how it is built, and h
 
 As of 19 December 2026:
 
-| | |
+| State | Version |
 |---|---|
 | Published | [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
 | Ready for release | 0.2.0, on the branch [`phase-1`](https://github.com/voidmain443/moniac/tree/phase-1) |
