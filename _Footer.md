@@ -1,0 +1,1 @@
+[Documentation](https://voidmain443.github.io/moniac/) · [한국어 문서](https://voidmain443.github.io/moniac/ko/) · [Repository](https://github.com/voidmain443/moniac) · [PyPI](https://pypi.org/project/moniac/) · [Contributing](https://github.com/voidmain443/moniac/blob/main/CONTRIBUTING.md)

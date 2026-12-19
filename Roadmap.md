@@ -1,0 +1,49 @@
+[한국어](로드맵)
+
+The dates are targets and move with the number of contributors. The [roadmap in the documentation](https://voidmain443.github.io/moniac/roadmap/) also lists the models planned for the library.
+
+| Phase | Version | Contents | State |
+|---|---|---|---|
+| 0 | 0.1.0 | Public repository, CI, PyPI release, documentation site | Released on 15 December 2026 |
+| 1 | 0.2.0 | Model IR and `m.explain()`, tests for every built-in function, conformance suite, specification 0.1, polars and xarray results, `rng` arguments, method forms, glossary | Finished on 17 December 2026, ready for release |
+| 2 | 0.3, mid 2027 | Named dimensions, modules and macros, structure catalog, more built-in functions, XMILE, practice in the browser | Next |
+| 3 | 0.4, late 2027 | Loop dominance, validation report, system archetypes, extension packages, experimental JAX engine, open course, teaching models, more economic models and data sources | Planned |
+| 4 | 1.0, end of 2027 | Stable API, specification 1.0, conda-forge, pyOpenSci review, JOSS paper | Planned |
+
+Multiplayer games, oTree export, more LLM features and practice guides 4–8 follow phase 2 on a separate track.
+
+## Phase 2
+
+Named dimensions come first. Modules build on them, the structure catalog builds on modules, and the array functions need dimensions too. They also matter most for importing models: 78 of the 115 models that the conformance suite cannot run yet use subscripts.
+
+```mermaid
+flowchart LR
+  T10[T10 named dimensions] --> T11[T11 modules and macros]
+  T11 --> T17[T17 structure catalog]
+  T10 --> T18[T18 more built-in functions]
+  T12[T12 XMILE and PySD]
+  T50[T50 practice in the browser]
+  T05[T05 split the diagram code]
+```
+
+T12, T50 and T05 depend only on finished work, so they can run beside T10.
+
+| Task | What it adds | Size |
+|---|---|---|
+| T10 | Named dimensions such as `mn.Dim("region", [...])`: one definition for a family of variables, axes matched by name as in xarray, brackets in SD-Markdown | Large |
+| T11 | `mn.Module` with inputs and outputs, so that one structure can be added several times without name clashes; macros with their own stocks | Large |
+| T12 | XMILE import and export, a report of what an import skipped, a bridge to PySD | Medium |
+| T17 | `moniac.patterns`: growth, adjustment, delays, aging chains, stock management, diffusion and other recurring structures, each with an explanation, a thought experiment and a test against a known result | Large |
+| T18 | Conveyor and queue delays, allocation by priority, inverse lookups, more random distributions, array functions | Large |
+| T50 | The practice notebooks in JupyterLite on the documentation site, and a Colab link on each of them | Medium |
+| T05 | The diagram and studio code in small modules, with the same output | Medium |
+
+Phase 2 is done when the four stages of the beer game are four copies of one module and a student can run practice 1 in the browser.
+
+## Phases 3 and 4
+
+Phase 3 turns moniac from a modelling tool into one that explains and checks models. Loop dominance shows which feedback loop drives the behaviour at each moment, and `m.validate()` gathers the unit, extreme-condition, time-step and fit tests in one report. Entry points and `moniac.testing` let other packages add models, structures, functions and engines. An open course and teaching models from several fields go beside them, and an experimental JAX engine must give the same results as NumPy.
+
+Phase 4 makes the API stable, completes specification 1.0 and publishes version 1.0. [Vision and direction](Vision-and-Direction) lists what it needs.
+
+Every task has a specification with its scope, files, acceptance criteria and checks in [`docs/blueprint/tasks`](https://github.com/voidmain443/moniac/tree/phase-1/docs/blueprint/tasks). The [1.0 design](https://github.com/voidmain443/moniac/blob/phase-1/docs/blueprint/design-1.0.ko.md), in Korean, explains the reasons behind the phases.
