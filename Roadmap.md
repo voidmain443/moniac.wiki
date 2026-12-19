@@ -18,25 +18,27 @@ Named dimensions come first. Modules build on them, the structure catalog builds
 
 ```mermaid
 flowchart LR
-  T10[T10 named dimensions] --> T11[T11 modules and macros]
-  T11 --> T17[T17 structure catalog]
-  T10 --> T18[T18 more built-in functions]
-  T12[T12 XMILE and PySD]
-  T50[T50 practice in the browser]
-  T05[T05 split the diagram code]
+  T10["T10<br/>named dimensions"] --> T11["T11<br/>modules and macros"]
+  T11 --> T17["T17<br/>structure catalog"]
+  T10 --> T18["T18<br/>more built-in functions"]
+  T12["T12<br/>XMILE and PySD"]
+  T50["T50<br/>practice in the browser"]
+  T05["T05<br/>split the diagram code"]
 ```
 
 T12, T50 and T05 depend only on finished work, so they can run beside T10.
 
-| Task | What it adds | Size |
-|---|---|---|
-| T10 | Named dimensions such as `mn.Dim("region", [...])`: one definition for a family of variables, axes matched by name as in xarray, brackets in SD-Markdown | Large |
-| T11 | `mn.Module` with inputs and outputs, so that one structure can be added several times without name clashes; macros with their own stocks | Large |
-| T12 | XMILE import and export, a report of what an import skipped, a bridge to PySD | Medium |
-| T17 | `moniac.patterns`: growth, adjustment, delays, aging chains, stock management, diffusion and other recurring structures, each with an explanation, a thought experiment and a test against a known result | Large |
-| T18 | Conveyor and queue delays, allocation by priority, inverse lookups, more random distributions, array functions | Large |
-| T50 | The practice notebooks in JupyterLite on the documentation site, and a Colab link on each of them | Medium |
-| T05 | The diagram and studio code in small modules, with the same output | Medium |
+| Task | What it adds |
+|---|---|
+| T10 | Named dimensions such as `mn.Dim("region", [...])`: one definition for a family of variables, axes matched by name as in xarray, brackets in SD-Markdown |
+| T11 | `mn.Module` with inputs and outputs, so that one structure can be added several times without name clashes; macros with their own stocks |
+| T12 | XMILE import and export, a report of what an import skipped, a bridge to PySD |
+| T17 | `moniac.patterns`: growth, adjustment, delays, aging chains, stock management, diffusion and other recurring structures, each with an explanation, a thought experiment and a test against a known result |
+| T18 | Conveyor and queue delays, allocation by priority, inverse lookups, more random distributions, array functions |
+| T50 | The practice notebooks in JupyterLite on the documentation site, and a Colab link on each of them |
+| T05 | The diagram and studio code in small modules, with the same output |
+
+T10, T11, T17 and T18 are large tasks; the other three are medium.
 
 Phase 2 is done when the four stages of the beer game are four copies of one module and a student can run practice 1 in the browser.
 

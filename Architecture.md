@@ -3,7 +3,7 @@
 ## From a model to results
 
 ```mermaid
-flowchart LR
+flowchart TB
   P[Python API] --> M[Model]
   S[SD-Markdown] --> M
   V[Vensim .mdl] --> M
