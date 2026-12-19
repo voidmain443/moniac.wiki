@@ -13,11 +13,11 @@ The state on 19 December 2026. Change this page whenever the state changes.
 
 The last full check of `phase-1` passed: 1576 tests with 94% coverage, every rule of the specification, 47 conformance models with no regression, the practice notebooks, the lowest supported versions and both documentation sites. CI passed on Linux, macOS and Windows, except for the job that downloads data from outside services.
 
-## Known problem: FRED
+## Known problem: data services
 
-On 19 December 2026 FRED answered every program that asked for a download with 403 (Access Denied), so `mn.data.fred` fails in 0.1.0 as well as in 0.2.0. Two days earlier it worked. The World Bank connector still works.
+On 19 December 2026 FRED refused some downloads by programs with 403 (Access Denied): every time on the computer where this version was prepared, and in two of four runs on GitHub's servers. In the other two runs the World Bank did not answer. The cause is not in moniac: the same code passed two days earlier, and FRED refuses `curl` as well.
 
-If FRED still refuses when 0.2.0 is due, move `mn.data.fred` to FRED's official API, which needs a free key, and correct the pages that say FRED needs no key. Until then, download a series with a browser and read the file with pandas, as the [calibration guide](https://github.com/voidmain443/moniac/blob/phase-1/docs/en/howto/calibrate.md) explains.
+`mn.data.fred` then raises `DataSourceError`, in 0.1.0 as well as in 0.2.0. Try again later, or download the series with a browser and read the file with pandas, as the [calibration guide](https://github.com/voidmain443/moniac/blob/phase-1/docs/en/howto/calibrate.md) explains. If FRED still refuses when 0.2.0 is due, move `mn.data.fred` to FRED's official API, which needs a free key, and correct the pages that say FRED needs no key.
 
 ## What 0.2.0 adds
 
