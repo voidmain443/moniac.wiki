@@ -6,13 +6,13 @@ This wiki is about the project itself: where it is going, how it is built, and h
 
 ## Where the project stands
 
-As of 22 December 2026:
+As of 23 December 2026:
 
 | State | Version |
 |---|---|
 | Published | [0.2.0](https://pypi.org/project/moniac/0.2.0/), on 22 December 2026. It carries the fixes of a security review, so 0.1.0 users should upgrade |
 | Before that | [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
-| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, XMILE, practice in the browser and the split of the diagram code are merged; modules, more built-in functions and dimensions in the importers are in progress |
+| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, modules and macros, the structure catalog, more built-in functions, XMILE, dimensions in the importers, practice in the browser and the split of the diagram code are merged; the import of Vensim macros and a second follow-up to the review of the importers are in progress |
 
 [Status and next steps](Status-and-Next-Steps) has the details.
 
