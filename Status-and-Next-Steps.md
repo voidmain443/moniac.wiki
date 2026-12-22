@@ -9,12 +9,14 @@ The state on 22 December 2026. Change this page whenever the state changes.
 | PyPI | 0.2.0, published on 22 December 2026 |
 | `main` | 0.2.0 |
 | `phase-1` | 0.2.0 as it was released. The branch has done its work |
-| `phase-2` | The working branch: 0.2.0 and the first four tasks of phase 2, merged on 22 December 2026 |
+| `phase-2` | The working branch: 0.2.0, the first four tasks of phase 2 and two tasks of its second round, all merged on 22 December 2026 |
 | Documentation site | The contents of `main`: 0.2.0 |
 
 The last full check before the release passed: 1866 tests, every rule of the specification, the practice notebooks, the lowest supported versions and both documentation sites. The conformance check gave the same result as before for all 173 test models, 47 of them passing. CI passed all 14 jobs on the released commit: the tests on Linux, macOS and Windows, the calls to the data services and the check of outside links.
 
 The working branch passed the same checks after the merges: 2536 tests, the 155 rules of specification 0.2, the types, the package layers and both documentation sites. The six practice notebooks ran in the JupyterLite site of the documentation, in a browser. The conformance check covers XMILE files as well since T12: of 283 test models 123 pass, 12 differ and 143 use what moniac does not read yet, mostly subscripts. CI passed all 14 jobs on `phase-2` at commit `25d0513`: the tests on Linux, macOS and Windows, the lowest supported versions, the notebooks, the calls to the data services and the links.
+
+After the two merges of the second round the checks passed again: 3074 tests and the 190 rules of specification 0.2, of which 11 are provisional. In the conformance check 125 of the 283 test models pass, 13 differ and 140 use what moniac does not read yet. CI passed all 14 jobs on `phase-2` at commit `7d87261`, which holds both merges.
 
 ## What 0.2.0 adds
 
@@ -70,19 +72,45 @@ The new code was read with the questions of the security review before it was me
 | T10 | The name of an element could hold a line break, a tab, a backslash or two blanks, so a saved model read back as another model, and Python read `"\x73eoul"` in a subscript as `seoul` | One rule for the name of an element (LANG-DIM-1) in Python, SD-Markdown and JSON. A name is what it is after NFKC, and the writer refuses a name that breaks the rule |
 | T10 | `to_xmile()` and `to_pysd()` ended in a `TypeError` for a model with dimensions | A `ModelError` that says how to save the model |
 
-The second round started on 22 December 2026, again with one worker for each task. The maintainer paused it that evening and resumed it an hour later, and the workers went on from the commits they had made for the pause. Nothing of the second round is pushed.
+The second round started on 22 December 2026, again with one worker for each task. The maintainer paused it that evening and resumed it an hour later, and the workers went on from the commits they had made for the pause. Two of its tasks are merged and on `phase-2`.
+
+| Task | Merged as | What it brought |
+|---|---|---|
+| T18, more built-in functions | `3e89b1b` | 19 functions: a conveyor and a queue (`DELAY_CONVEYOR`, `QUEUE_FIFO`), `ACTIVE_INITIAL`, four functions that read a lookup forward, backward, inverted or as an area, `GET_DATA_AT_TIME`, seven random distributions, three vector functions and `ALLOCATE_BY_PRIORITY` |
+| T11, modules and macros | `144631a` | `module` blocks with input and output ports, `module NAME from "ID"`, `macro` blocks, `mn.Module`, `Model.module` and `Model.macro`, names with dots such as `retailer.orders`, a module as one box in `m.diagram()`, and the library model `solow_population` |
+
+Reading the two before their merges found three things. Each is fixed in its merge, with a test.
+
+| Task | What was wrong | Now |
+|---|---|---|
+| T18 | `LOOKUP_AREA` between two equal bounds at infinity gave NaN | 0, as its rule says |
+| T18 | The reader of IR documents took any value as the site of a call, which the compiler writes into the code it generates | The site is a whole number from 1, and a document with anything else is refused |
+| T11 | The error for an argument that must name a lookup said "the first argument" for any place | It names the place of the argument |
+
+A security review of the T11 merge followed. It found no code execution, no file access and no HTML injection, and it confirmed ten problems, each with a reproduction. They are not fixed yet, and none of it is in a published version. [The task file](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/tasks/T11-modules-macros.md) lists all ten.
+
+| Kind | What the review found |
+|---|---|
+| Growth without a limit | A module that copies itself doubles with every line: thirteen lines give 8192 elements. The limit of a macro counts one call, so ten calls in a file of 5 KB expand to 512,011 hidden elements and take 625 MB |
+| Wrong numbers without an error | A later block of a module made with `from` reads a variable outside the module where the copy brought one of that name, and it replaces a member of the copy without the error "defined twice". A lookup with the name of a built-in function takes the calls of that function in a macro and in a module made from a library model |
+| Slow checks | Checking macros and reading the members of a module take time that grows with the square of their number: 39 s for 4000 macros, and 13 s for 20,000 members |
+| IR documents | The trees of a macro are used unchecked: an unknown operator runs as `+`, and the end of a flow that is no name is written into saved text as an equation. A module `plant.line1` and a variable `plant__line1` are both accepted |
+
+The rest of the second round is on branches that exist only on the computer where the work runs.
 
 | Task | Branch | State |
 |---|---|---|
-| T11, modules and macros | `voidmain443/t11-modules` | In progress. First in place: modules and macros in the IR and its JSON form, and dotted names such as `labour.population` in equations |
-| T18, more built-in functions | `voidmain443/t18-builtins` | In progress. The arguments and the edge cases of the 19 new functions are settled against the reference outputs of the SDXorg models |
-| T10 item 6, dimensions in the importers | `voidmain443/t10-subscripts` | In progress. The Vensim and XMILE readers and the XMILE writer learn dimensions, with limits on what a file may ask for |
+| T11, the fixes of its review | `voidmain443/t11-modules` | In progress. "Waiting for a decision" below has the decisions for the fixes |
+| T10 item 6, dimensions in the importers | `voidmain443/t10-subscripts` | Done on its branch, and under review before the merge. The Vensim and XMILE readers, the XMILE writer and the PySD bridge know dimensions, and 175 of the 283 test models pass there |
+| T17, structure catalog | `voidmain443/t17-patterns` | Done on its branch: `moniac.patterns` with 19 structures as modules, and a generated catalog page for each in both languages. Its figures and five glossary entries are being finished before the merge |
+| T11 item 5, Vensim's `:MACRO:` | none yet | Starts when T10 item 6 is merged, because both change the Vensim reader |
 
-T17 (structure catalog) starts when T11 is merged. The [Roadmap](Roadmap) explains the order.
+The [Roadmap](Roadmap) explains the order.
 
 Open in phase 2 besides these tasks:
 
-- The studio draws no chart and no slider for a variable with dimensions, and lookups and data variables cannot have dimensions.
+- The studio draws no chart and no slider for a variable with dimensions, and it draws the variables of a module one by one, without the module's box. Lookups and data variables cannot have dimensions.
+- XMILE has no modules and macros: `to_xmile()` refuses such a model and says how to save it. The XMILE reader skips conveyor and queue stocks.
 - Non-negative stocks of XMILE are not implemented, so a typical Stella file loads with entries marked "skipped" in its import report.
 - The practice notebooks ran in the JupyterLite site with a browser on one computer. Nothing was run in Google Colab, and the `Lite` workflow runs for the first time when it reaches `main`.
 - Phase 2 gets a security review of its own before 0.3 is released, as 0.2.0 did.
@@ -105,7 +133,7 @@ From the merges:
 - `to_pysd()` gives PySD no descriptions, labels or title, so the Python file that PySD writes has none.
 - `to_xmile()` and `to_pysd()` refuse a model with dimensions until the second round teaches XMILE arrays.
 - An auxiliary or a flow takes a dictionary from element to number, as a constant does.
-- In SD-Markdown a module will come from the library or from the same document and never from a file path, because nothing builds a path from model text. A program can still name a file (`m.module("labour", "labour.md")`). The specification of T11 says so.
+- In SD-Markdown a module comes from the library or from the same document and never from a file path, because nothing builds a path from model text. A program can still name a file (`m.module("labour", "labour.md")`).
 
 T10, named dimensions:
 
@@ -135,9 +163,24 @@ T50, practice in the browser:
 - The Korean font (Nanum Gothic, 2 MB, SIL Open Font License) is in the repository under `lite/fonts/` and goes into the wheel of the Lite site only, not into the wheel on PyPI.
 - The buttons open the Notebook interface, and the copies in the Lite site keep their saved outputs.
 
-T18, more built-in functions (second round):
+T18, more built-in functions:
 
-- `DELAY_CONVEYOR(x, transit, init[, capacity])` and `QUEUE_FIFO(x, rate[, init])` return their outflow, as every delay of the library does, and conserve material: what does not fit on the belt or cannot pass waits, and nothing is lost. Neither the task nor the design said what the two mean, and Vensim's `QUEUE FIFO` works on attributes of single items.
+- `DELAY_CONVEYOR(x, transit, init[, capacity])` and `QUEUE_FIFO(x, rate[, init])` return their outflow, as every delay of the library does, and conserve material: what does not fit on the belt or cannot pass waits, and nothing is lost. They are not Vensim's functions of the same names, which belong to its conveyor and queue variables. A conveyor of more than 10 ** 7 steps is an error.
+- A random function clips a draw to its bounds, where Vensim draws from the truncated distribution. For an exponential draw with the mean 1 and the bounds 2 and 100, clipping gives the mean 2.14 and truncation 3. A parameter outside its range gives NaN.
+- `VECTOR_SORT_ORDER` counts positions from 0, and `VECTOR_RANK` counts ranks from 1.
+- `VECTOR_SELECT` takes its action as a number from 0 to 4 written in the call: the sum, the product, the smallest, the largest and the mean of the selected values. Vensim's function has eleven actions, of which 0 to 4 multiply every selected value by its selection and 6 to 10 are moniac's five; the two agree while every selection is 0 or 1. The choice is between keeping moniac's five and taking Vensim's numbering. Keeping them is recommended: the reader of T10 item 6 translates a Vensim file, and the page of differences says so.
+- `ALLOCATE_BY_PRIORITY` uses a rectangular priority curve.
+- The lookup functions and `GET_DATA_AT_TIME` take the name of a lookup or of a data variable where they read one, and anything else there is an error.
+
+T11, modules and macros:
+
+- A member of a module is named by a path with dots (`retailer.orders`) in the model, in the columns of a result and in the keys that change a value. Only generated code writes the path with two underscores, and a model cannot define two names that become one there.
+- The IR stays version 0.2, which is not released, and gains modules and macros.
+- A macro is written as a block. Its equations use its parameters, its own elements, built-in functions and other macros, and nothing else of the model. One call expands to at most 1000 copies and 20 levels. A parameter can stand for a lookup or a data variable.
+- `module NAME from "ID"` takes a module that the document defines above the line before a library model of that id. A library model that becomes a module loses its settings, its title and its thought experiments, and keeps its labels.
+- `m.diagram()` draws a module as one box with its ports, and `expand=` opens it.
+- The writer refuses a model in which a nearer element of the same name hides the element that an equation means.
+- The decisions for the fixes of the review, which are being built. A module cannot hold a copy of itself. The `from` lines of one document add at most 100,000 elements, and the macro calls of one model at most 100,000 hidden elements. A later block of a module made with `from` knows every member of the copy, and defining one of them again is the error "defined twice". A macro that calls a function whose name is a lookup of the model is an error, and so is a document in which a module made from a library model would find a lookup under the name of a function that the library model calls.
 
 T05, split of the diagram code:
 
@@ -155,13 +198,17 @@ T05, split of the diagram code:
 - `DecisionGame.widget()` draws an empty axes above its chart.
 - matplotlib reads a pair of `$` in a label or a unit as mathematics, and text that is no valid mathematics ends a chart in matplotlib's `ValueError`.
 - A `DELAYN` of the order 10 ** 9, very deep brackets and an equation of megabytes end in Python's own errors or in no answer, where a `MoniacError` belongs.
+- `ALLOCATE_BY_PRIORITY` needs memory that grows with the square of the number of requesters (129 MB for 2,000), and `DELAY_CONVEYOR` in an ensemble whose runs have belts of different lengths is about 30 times slower than `DELAY_FIXED`.
+- The 19 functions of T18 have no method forms (`x.delay_conveyor(...)`), and the prompt of `mn.llm` mentions neither them nor modules and macros.
+- `m.links()` takes 72 s for a model of 5000 variables and `m.diagram()` 85 s for one of 2000. Both are older than phase 2.
+- A unit with an unbalanced parenthesis is written into saved text that does not read back.
 
 ## Questions to settle before 1.0
 
-Specification 0.1 marks ten rules as provisional. They describe what moniac does now and will be checked against XMILE: what happens when the length of a run is not a whole number of steps, `MODULO` of negative numbers, how `ROUND` treats halves, `RANDOM_NORMAL` at its bounds, delays in `DELAY_FIXED` that are fractional, changing or zero, the discount factor of `NPV`, the end of `PULSE_TRAIN`, and time functions under RK4 and adaptive solvers. The [open questions](https://github.com/voidmain443/moniac/blob/main/docs/en/spec/open-questions.md) list the alternatives for each.
+The specification marks eleven rules as provisional. They describe what moniac does now and will be checked against XMILE: what happens when the length of a run is not a whole number of steps, `MODULO` of negative numbers, how `ROUND` treats halves, random draws at their bounds, delays in `DELAY_FIXED` that are fractional, changing or zero, the transit time of `DELAY_CONVEYOR`, the discount factor of `NPV`, the end of `PULSE_TRAIN`, and time functions under RK4 and adaptive solvers. The [open questions](https://github.com/voidmain443/moniac/blob/main/docs/en/spec/open-questions.md) list the alternatives for each.
 
 ## Continuing on another computer
 
 1. Set it up as the [development guide](Development-Guide) describes, switch to `phase-2` and run the tests once.
 2. Open the repository in [Claude Code](https://code.claude.com/docs/en/setup). It reads `CLAUDE.md`, which points to the plan, the decisions and the rules.
-3. Look at the tables under "In progress". The first four tasks of phase 2 are on `phase-2`. The second round is in progress, and its branches exist only on the computer where it runs until they are merged. If the work was stopped there, ask Claude Code to continue the second round: it sends each worker a message that the work resumes. On another computer, start the three tasks again from `phase-2` with their specifications.
+3. Look at the tables under "In progress". The first four tasks of phase 2 and two tasks of the second round, T18 and T11, are on `phase-2`. The rest of the second round is in progress, and its branches exist only on the computer where it runs until they are merged. If the work was stopped there, ask Claude Code to continue the second round: it sends each worker a message that the work resumes. On another computer, start what is not merged again from `phase-2`, with the specifications under `docs/blueprint/tasks/`: the fixes of the T11 review, T10 item 6, T17 and the import of `:MACRO:`.
