@@ -10,9 +10,9 @@ As of 22 December 2026:
 
 | State | Version |
 |---|---|
-| Published | [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
-| Ready, release on hold | 0.2.0, on the branch [`phase-1`](https://github.com/voidmain443/moniac/tree/phase-1) |
-| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, XMILE, practice in the browser and the split of the diagram code have started |
+| Published | [0.2.0](https://pypi.org/project/moniac/0.2.0/), on 22 December 2026. It carries the fixes of a security review, so 0.1.0 users should upgrade |
+| Before that | [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
+| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, XMILE, practice in the browser and the split of the diagram code are finished on their branches and are merged one at a time |
 
 [Status and next steps](Status-and-Next-Steps) has the details.
 
@@ -25,5 +25,5 @@ As of 22 December 2026:
 | [Architecture](Architecture) | The path of a model from text to results, and the package layers |
 | [Decisions](Decisions) | The design decisions so far, with their reasons |
 | [Development guide](Development-Guide) | Setting up a computer, the checks, CI, generated files and writing rules |
-| [Releasing](Releasing) | How to release a version, starting with 0.2.0 |
+| [Releasing](Releasing) | How to release a version, and how the release of 0.2.0 went |
 | [Status and next steps](Status-and-Next-Steps) | What is done, what is in progress, what waits for a decision, and where to start |

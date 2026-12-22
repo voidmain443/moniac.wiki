@@ -5,7 +5,7 @@ The dates are targets and move with the number of contributors. The [roadmap in 
 | Phase | Version | Contents | State |
 |---|---|---|---|
 | 0 | 0.1.0 | Public repository, CI, PyPI release, documentation site | Released on 15 December 2026 |
-| 1 | 0.2.0 | Model IR and `m.explain()`, tests for every built-in function, conformance suite, specification 0.1, polars and xarray results, `rng` arguments, method forms, glossary | Finished. The release is on hold since 22 December 2026 |
+| 1 | 0.2.0 | Model IR and `m.explain()`, tests for every built-in function, conformance suite, specification 0.1, polars and xarray results, `rng` arguments, method forms, glossary | Released on 22 December 2026 |
 | 2 | 0.3, mid 2027 | Named dimensions, modules and macros, structure catalog, more built-in functions, XMILE, practice in the browser | In progress since 22 December 2026 |
 | 3 | 0.4, late 2027 | Loop dominance, validation report, system archetypes, extension packages, experimental JAX engine, open course, teaching models, more economic models and data sources | Planned |
 | 4 | 1.0, end of 2027 | Stable API, specification 1.0, conda-forge, pyOpenSci review, JOSS paper | Planned |
@@ -26,7 +26,7 @@ flowchart LR
   T05["T05<br/>split the diagram code"]
 ```
 
-T12, T50 and T05 depend only on finished work, so they run beside T10. These four started on 22 December 2026. T11 and T18 start when T10 is merged, and T17 after T11.
+T12, T50 and T05 depend only on finished work, so they run beside T10. These four started on 22 December 2026, and their workers finished them that day. They are merged one at a time now that 0.2.0 is released. T11 and T18 start when T10 is merged, and T17 after T11.
 
 | Task | What it adds |
 |---|---|

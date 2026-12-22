@@ -6,28 +6,30 @@
 |---|---|---|
 | A branch | Nothing, until CI is started by hand | Yes |
 | `main` | CI runs and the documentation site is deployed | Yes, with another push |
-| A tag such as `v0.2.0` | The package goes to PyPI and a GitHub release is created | No. PyPI never accepts the same version twice |
+| A tag such as `v0.3.0` | The package goes to PyPI and a GitHub release is created | No. PyPI never accepts the same version twice |
 
-## Release 0.2.0
+Ask the maintainer each time before pushing `main` and before pushing a tag.
 
-Version 0.2.0 is on the branch `phase-1`. The maintainer put its release on hold on 22 December 2026, so ask before step 3 and again before step 5. What is left for the day it goes ahead:
+## Releasing a version
 
-1. Set the day of the release in `CHANGELOG.md` (`## [0.2.0]`) and in `CITATION.cff` (`date-released`). Both say 22 December 2026 now. If the release moves into 2027, also change the month in the phase tables of `docs/en/roadmap.md` and `docs/ko/roadmap.md`.
-2. Run the [checks](Development-Guide#checks), commit, push `phase-1` and run CI on it:
+The steps use 0.3.0 and the working branch `phase-2` as the example.
+
+1. Prepare the version on the working branch: the number in `src/moniac/_version.py` and `CITATION.cff` (a test compares them), the "Unreleased" entries of `CHANGELOG.md` under the new version with the day of the release, and the same day as `date-released` in `CITATION.cff`. When a release moves into another half-year, also change the phase tables of `docs/en/roadmap.md` and `docs/ko/roadmap.md`.
+2. Run the [checks](Development-Guide#checks), commit, push the branch and run CI on it:
 
    ```
-   git push origin phase-1
-   gh workflow run ci.yml --ref phase-1
+   git push origin HEAD:phase-2
+   gh workflow run ci.yml --ref phase-2
    ```
 
-   Started by hand, CI also calls the data services and fetches the outside links. A service that is down or turns programs away makes its test warn and skip. The last run on `phase-1`, on 22 December 2026, passed all 14 jobs.
+   Started by hand, CI also calls the data services and fetches the outside links. A service that is down or turns programs away makes its test warn and skip.
 
-3. Move `main` forward. It has nothing that `phase-1` lacks, so this is a fast-forward:
+3. Move `main` forward. It has nothing that the working branch lacks, so this is a fast-forward:
 
    ```
    git fetch origin
    git switch main
-   git merge --ff-only origin/phase-1
+   git merge --ff-only origin/phase-2
    git push origin main
    ```
 
@@ -35,26 +37,50 @@ Version 0.2.0 is on the branch `phase-1`. The maintainer put its release on hold
 5. Publish:
 
    ```
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.3.0
+   git push origin v0.3.0
    ```
 
-   The Release workflow checks that the tag matches the version, runs the tests, installs the built package in a clean environment, publishes it to PyPI and creates the GitHub release.
-6. Try the published package: `uv run --isolated --no-project --with moniac==0.2.0 moniac --version`.
-7. Replace the text of the [GitHub release](https://github.com/voidmain443/moniac/releases) with the 0.2.0 section of the changelog.
-8. Update this wiki: [Home](Home), [Status and next steps](Status-and-Next-Steps) and the state column of the [Roadmap](Roadmap).
-9. Merge `phase-1` into the working branch `phase-2` if step 1 changed it, so that phase 2 contains the released commit.
+   The Release workflow checks that the tag matches the version, runs the tests, installs the built package in a clean environment, publishes it to PyPI and creates the GitHub release. The `pypi` environment asks nobody, so the package is on PyPI about two minutes after the push of the tag.
+6. Try the published package:
 
-## Later versions
+   ```
+   uv run --isolated --no-project --refresh-package moniac --with moniac==0.3.0 moniac --version
+   ```
 
-Prepare the version on a branch: the number in `src/moniac/_version.py` and `CITATION.cff` (a test compares them), and the "Unreleased" entries of `CHANGELOG.md` under the new version. Then follow steps 2 to 8; the links of this wiki to `phase-2` point to `main` once that branch is merged. Until 1.0, a new minor version may change the API, and the changelog says how.
+   The index can take a minute to show a new version. If uv finds none, wait and run it again.
+7. Replace the text of the [GitHub release](https://github.com/voidmain443/moniac/releases) with the version's section of the changelog. The workflow's own text lists pull requests, so it is nearly empty:
+
+   ```
+   gh release edit v0.3.0 --notes-file notes.md
+   ```
+
+   Links in the changelog that are relative to the repository need the full address in the notes.
+8. Update this wiki in both languages: [Home](Home), [Status and next steps](Status-and-Next-Steps) and the state column of the [Roadmap](Roadmap). The links of this wiki to `phase-2` point to `main` once that branch is merged.
+
+Until 1.0, a new minor version may change the API, and the changelog says how.
+
+## The release of 0.2.0
+
+0.2.0 went out on 22 December 2026 from commit `20eb232`.
+
+| Step | What happened |
+|---|---|
+| Checks before | 1866 tests on the maintainer's computer, and CI started by hand on `phase-1`: all 14 jobs passed, with the calls to the data services and the outside links |
+| `main` | Fast-forward from `6da5053`. CI passed and the documentation site was deployed; the new guide to API keys opens in both languages |
+| Tag | `v0.2.0`. The Release workflow ran for the first time with every action named by its commit: build, publish and GitHub release passed |
+| PyPI | The wheel and the source archive have the same SHA-256 as the files built from the commit on the maintainer's computer |
+| After | Installed from PyPI into a clean environment: the version, the eleven library models, the arithmetic of equations, the messages for a missing key and the pinned Mermaid version. The GitHub release holds the changelog section |
+
+The release carries the fixes of the security review (decision 25), which concern 0.1.0 as well. 0.1.0 stays on PyPI and is not yanked.
 
 ## Settings
 
 | Service | Setting |
 |---|---|
-| PyPI | Trusted publisher: project `moniac`, owner `voidmain443`, repository `moniac`, workflow `release.yml`, environment `pypi`. No token is stored anywhere |
+| PyPI | Trusted publisher: project `moniac`, owner `voidmain443`, repository `moniac`, workflow `release.yml`, environment `pypi`. No token is stored anywhere. The environment has no required reviewer |
 | TestPyPI | Not set up. Running the Release workflow by hand needs a trusted publisher there, with the environment `testpypi` |
+| Release workflow | Every action is named by the commit of one release, and only the push of a tag publishes. Dependabot proposes the updates |
 | Documentation site | GitHub Pages, deployed by `docs.yml` |
 
 ## If something goes wrong
@@ -62,5 +88,5 @@ Prepare the version on a branch: the number in `src/moniac/_version.py` and `CIT
 | Problem | What to do |
 |---|---|
 | CI fails on `main` | Fix it on a branch and push `main` again. The tag waits |
-| The Release workflow stops before it publishes | Delete the tag with `git push origin :refs/tags/v0.2.0` and `git tag -d v0.2.0`, fix the problem, and tag again |
-| The published version is broken | Yank it on PyPI, so that installers pass it over, and release 0.2.1 |
+| The Release workflow stops before it publishes | Delete the tag with `git push origin :refs/tags/v0.3.0` and `git tag -d v0.3.0`, fix the problem, and tag again |
+| The published version is broken | Yank it on PyPI, so that installers pass it over, and release the next patch version |
