@@ -187,7 +187,7 @@ Open in phase 2:
 - XMILE has no modules and macros: `to_xmile()` refuses such a model and says how to save it. The XMILE reader skips conveyor and queue stocks.
 - Non-negative stocks of XMILE are not implemented, so a typical Stella file loads with entries marked "skipped" in its import report.
 - The practice notebooks ran in the JupyterLite site with a browser on one computer. Nothing was run in Google Colab, and the `Lite` workflow runs for the first time when it reaches `main`.
-- Phase 2 gets a security review of its own before 0.3 is released, as 0.2.0 did.
+- Phase 2 gets a security review of its own before 0.3 is released, as 0.2.0 did. It started on 23 December 2026 on commit `6902fba`, in three areas: the code that computes a model, the readers and writers of files, and what reaches a page, a site or CI. Its findings will be recorded in the task documents on `phase-2`.
 
 ## Data services and API keys
 
@@ -326,4 +326,4 @@ The specification marks eleven rules as provisional. They describe what moniac d
 
 1. Set it up as the [development guide](Development-Guide) describes, switch to `phase-2` and run the tests once.
 2. Open the repository in [Claude Code](https://code.claude.com/docs/en/setup). It reads `CLAUDE.md`, which points to the plan, the decisions and the rules.
-3. Look at the tables under "In progress". Every task of phase 2 is on `phase-2` with the fixes of its reviews: the first four, T18, T17, T11 with the import of `:MACRO:`, and T10 with its two follow-ups. No worker is running, and no branch waits to be merged. What comes next is under "Waiting for a decision": the patch release of 0.2.0, and the security review of phase 2 before 0.3. The task files of T10 and T11 list what the reviews found, with what happens now.
+3. Look at the tables under "In progress". Every task of phase 2 is on `phase-2` with the fixes of its reviews: the first four, T18, T17, T11 with the import of `:MACRO:`, and T10 with its two follow-ups. No worker is running, and no branch waits to be merged. The security review of phase 2 started on 23 December 2026 on the maintainer's computer. Its reports are not in the repository; what it finds is recorded in the task documents on `phase-2` when it is done. What waits for the maintainer is under "Waiting for a decision", first of all the patch release of 0.2.0. The task files of T10 and T11 list what the reviews found, with what happens now.
