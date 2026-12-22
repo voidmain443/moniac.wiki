@@ -12,7 +12,7 @@ As of 22 December 2026:
 |---|---|
 | Published | [0.2.0](https://pypi.org/project/moniac/0.2.0/), on 22 December 2026. It carries the fixes of a security review, so 0.1.0 users should upgrade |
 | Before that | [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
-| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, XMILE, practice in the browser and the split of the diagram code are finished on their branches and are merged one at a time |
+| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, XMILE, practice in the browser and the split of the diagram code are merged; modules, more built-in functions and dimensions in the importers are in progress |
 
 [Status and next steps](Status-and-Next-Steps) has the details.
 

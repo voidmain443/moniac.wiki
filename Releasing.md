@@ -14,7 +14,7 @@ Ask the maintainer each time before pushing `main` and before pushing a tag.
 
 The steps use 0.3.0 and the working branch `phase-2` as the example.
 
-1. Prepare the version on the working branch: the number in `src/moniac/_version.py` and `CITATION.cff` (a test compares them), the "Unreleased" entries of `CHANGELOG.md` under the new version with the day of the release, and the same day as `date-released` in `CITATION.cff`. When a release moves into another half-year, also change the phase tables of `docs/en/roadmap.md` and `docs/ko/roadmap.md`.
+1. Prepare the version on the working branch: the number in `src/moniac/_version.py` and `CITATION.cff` (a test compares them), the "Unreleased" entries of `CHANGELOG.md` under the new version with the day of the release, and the same day as `date-released` in `CITATION.cff`. After raising the minor version, run `python scripts/make_notebooks.py`: the install cell of the practice notebooks names the version, and a test fails when it is behind. When a release moves into another half-year, also change the phase tables of `docs/en/roadmap.md` and `docs/ko/roadmap.md`.
 2. Run the [checks](Development-Guide#checks), commit, push the branch and run CI on it:
 
    ```

@@ -14,7 +14,7 @@ Multiplayer games, oTree export, more LLM features and practice guides 4–8 fol
 
 ## Phase 2
 
-Named dimensions come first. Modules build on them, the structure catalog builds on modules, and the array functions need dimensions too. They also matter most for importing models: 78 of the 115 models that the conformance suite cannot run yet use subscripts.
+Named dimensions come first. Modules build on them, the structure catalog builds on modules, and the array functions need dimensions too. They also matter most for importing models: 102 of the 143 test models that the conformance suite cannot run yet use subscripts or arrays.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,7 @@ flowchart LR
   T05["T05<br/>split the diagram code"]
 ```
 
-T12, T50 and T05 depend only on finished work, so they run beside T10. These four started on 22 December 2026, and their workers finished them that day. They are merged one at a time now that 0.2.0 is released. T11 and T18 start when T10 is merged, and T17 after T11.
+T12, T50 and T05 depend only on finished work, so they ran beside T10. These four started on 22 December 2026 and were merged that day, after the release of 0.2.0. T11, T18 and the rest of T10, which is dimensions in the Vensim and XMILE readers, started then. T17 follows T11.
 
 | Task | What it adds |
 |---|---|
