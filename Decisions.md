@@ -1,6 +1,6 @@
 [한국어](결정-기록)
 
-Design decisions up to version 0.2.0. The Korean design document keeps them with more context in [section 10](https://github.com/voidmain443/moniac/blob/phase-1/docs/blueprint/design-1.0.ko.md).
+Design decisions so far. The Korean design document keeps them with more context in [section 10](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/design-1.0.ko.md).
 
 ## Direction, 16 December 2026
 
@@ -33,3 +33,5 @@ Design decisions up to version 0.2.0. The Korean design document keeps them with
 | 20 | The parser refuses notation outside the grammar, such as hexadecimal numbers. The Vensim reader still drops the reference points that Vensim's graph editor keeps in a lookup's range | Files from Vensim read as before |
 | 21 | Logarithms, `EXP`, powers and trigonometric functions may differ in the last digits from one platform to another | Each platform has its own math library |
 | 22 | ruff's preview rule PLW1514 stops code that opens a file without naming its encoding | Such code breaks on Windows |
+| 23 | A key for a data service belongs to each user, and moniac ships none. `mn.data.fred` reads FRED's API with the user's key, as ECOS and KOSIS work | FRED identifies every request by a key and asks that each user of a program has their own. The download address that was read without a key turned programs away on some days |
+| 24 | The release of 0.2.0 is on hold, and phase 2 starts before it. 0.2.0 stays on the branch `phase-1`; phase 2 is collected on `phase-2` | The maintainer's choice on 22 December 2026. It replaces the order of decision 17 |

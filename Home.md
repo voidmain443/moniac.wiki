@@ -6,13 +6,13 @@ This wiki is about the project itself: where it is going, how it is built, and h
 
 ## Where the project stands
 
-As of 19 December 2026:
+As of 22 December 2026:
 
 | State | Version |
 |---|---|
 | Published | [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
-| Ready for release | 0.2.0, on the branch [`phase-1`](https://github.com/voidmain443/moniac/tree/phase-1) |
-| Next | 0.3: named dimensions, modules and XMILE |
+| Ready, release on hold | 0.2.0, on the branch [`phase-1`](https://github.com/voidmain443/moniac/tree/phase-1) |
+| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, XMILE, practice in the browser and the split of the diagram code have started |
 
 [Status and next steps](Status-and-Next-Steps) has the details.
 
@@ -26,4 +26,4 @@ As of 19 December 2026:
 | [Decisions](Decisions) | The design decisions so far, with their reasons |
 | [Development guide](Development-Guide) | Setting up a computer, the checks, CI, generated files and writing rules |
 | [Releasing](Releasing) | How to release a version, starting with 0.2.0 |
-| [Status and next steps](Status-and-Next-Steps) | What is done, what waits for a decision, and where to start |
+| [Status and next steps](Status-and-Next-Steps) | What is done, what is in progress, what waits for a decision, and where to start |

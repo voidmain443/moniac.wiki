@@ -15,7 +15,7 @@ Open a new PowerShell window so that the new commands are found, then:
 ```powershell
 git clone https://github.com/voidmain443/moniac.git
 cd moniac
-git switch phase-1                      # until 0.2.0 is on main
+git switch phase-2                      # the working branch, until it is on main
 uv run --extra dev --extra jupyter pytest
 uv run moniac studio bathtub            # opens a model in the browser
 ```
@@ -92,14 +92,14 @@ Some pages are written by scripts. After changing their source, run the script w
 - Write English and Korean together. English is the primary edition, and both languages use the same file names under `docs/en` and `docs/ko`.
 - Korean documentation is in 한다체 and messages are in 합니다체.
 - Terms come from `src/moniac/glossary.yaml`. A test fails on words it lists as ones to avoid.
-- [CONTRIBUTING.md](https://github.com/voidmain443/moniac/blob/phase-1/CONTRIBUTING.md) has the code rules.
+- [CONTRIBUTING.md](https://github.com/voidmain443/moniac/blob/phase-2/CONTRIBUTING.md) has the code rules.
 - This wiki is a git repository of its own. Clone `https://github.com/voidmain443/moniac.wiki.git` to edit it on your computer; a push to its branch `master` changes the wiki at once.
 
 ## Working with several agents
 
 Phase 1 was built by Claude workers in [Orca](https://github.com/stablyai/orca), one task each in its own worktree and branch. What worked:
 
-1. The brief is the task's specification plus the rules in [`docs/blueprint/tasks/README.md`](https://github.com/voidmain443/moniac/blob/phase-1/docs/blueprint/tasks/README.md).
+1. The brief is the task's specification plus the rules in [`docs/blueprint/tasks/README.md`](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/tasks/README.md).
 2. Tasks that change the same part of the code run one after the other, such as T10 and T11.
 3. Branches are merged one at a time. After each merge, regenerate the generated pages and run the checks again. Conflicts appear mostly in `CHANGELOG.md`, `CONTRIBUTING.md`, `pyproject.toml`, `scripts/gen_api_docs.py` and the two `mkdocs` files.
 4. A problem found while merging goes back to the worker that knows the code. When its branch is merged and checked, close the worker and keep the branch.

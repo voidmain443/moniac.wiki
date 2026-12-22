@@ -5,8 +5,8 @@ The dates are targets and move with the number of contributors. The [roadmap in 
 | Phase | Version | Contents | State |
 |---|---|---|---|
 | 0 | 0.1.0 | Public repository, CI, PyPI release, documentation site | Released on 15 December 2026 |
-| 1 | 0.2.0 | Model IR and `m.explain()`, tests for every built-in function, conformance suite, specification 0.1, polars and xarray results, `rng` arguments, method forms, glossary | Finished on 17 December 2026, ready for release |
-| 2 | 0.3, mid 2027 | Named dimensions, modules and macros, structure catalog, more built-in functions, XMILE, practice in the browser | Next |
+| 1 | 0.2.0 | Model IR and `m.explain()`, tests for every built-in function, conformance suite, specification 0.1, polars and xarray results, `rng` arguments, method forms, glossary | Finished. The release is on hold since 22 December 2026 |
+| 2 | 0.3, mid 2027 | Named dimensions, modules and macros, structure catalog, more built-in functions, XMILE, practice in the browser | In progress since 22 December 2026 |
 | 3 | 0.4, late 2027 | Loop dominance, validation report, system archetypes, extension packages, experimental JAX engine, open course, teaching models, more economic models and data sources | Planned |
 | 4 | 1.0, end of 2027 | Stable API, specification 1.0, conda-forge, pyOpenSci review, JOSS paper | Planned |
 
@@ -26,7 +26,7 @@ flowchart LR
   T05["T05<br/>split the diagram code"]
 ```
 
-T12, T50 and T05 depend only on finished work, so they can run beside T10.
+T12, T50 and T05 depend only on finished work, so they run beside T10. These four started on 22 December 2026. T11 and T18 start when T10 is merged, and T17 after T11.
 
 | Task | What it adds |
 |---|---|
@@ -48,4 +48,4 @@ Phase 3 turns moniac from a modelling tool into one that explains and checks mod
 
 Phase 4 makes the API stable, completes specification 1.0 and publishes version 1.0. [Vision and direction](Vision-and-Direction) lists what it needs.
 
-Every task has a specification with its scope, files, acceptance criteria and checks in [`docs/blueprint/tasks`](https://github.com/voidmain443/moniac/tree/phase-1/docs/blueprint/tasks). The [1.0 design](https://github.com/voidmain443/moniac/blob/phase-1/docs/blueprint/design-1.0.ko.md), in Korean, explains the reasons behind the phases.
+Every task has a specification with its scope, files, acceptance criteria and checks in [`docs/blueprint/tasks`](https://github.com/voidmain443/moniac/tree/phase-2/docs/blueprint/tasks). The [1.0 design](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/design-1.0.ko.md), in Korean, explains the reasons behind the phases.
