@@ -26,7 +26,9 @@ flowchart LR
   T05["T05<br/>split the diagram code"]
 ```
 
-T12, T50 and T05 depend only on finished work, so they ran beside T10. These four started on 22 December 2026 and were merged that day, after the release of 0.2.0. T11, T18, T17 and the rest of T10, which is dimensions in the Vensim and XMILE readers, followed. These later four were merged by 23 December 2026, T11 and T10 with the fixes of their security reviews. Two pieces of them are still in progress: the import of Vensim macros in T11, and a second follow-up in T10, for what a second review of the readers found.
+T12, T50 and T05 depend only on finished work, so they ran beside T10. These four started on 22 December 2026 and were merged that day, after the release of 0.2.0. T11, T18, T17 and the rest of T10, which is dimensions in the Vensim and XMILE readers, followed. These later four were merged by 23 December 2026, T11 and T10 with the fixes of their security reviews.
+
+A second follow-up of T10, for what a second review of the readers found, was merged on 23 December 2026 as well. One piece is still in progress: the import of Vensim macros in T11, which is built and gets the fixes of its review before it is merged.
 
 | Task | What it adds |
 |---|---|
