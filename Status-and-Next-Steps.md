@@ -9,7 +9,7 @@ The state on 23 December 2026. Change this page whenever the state changes.
 | PyPI | 0.2.0, published on 22 December 2026 |
 | `main` | 0.2.0 |
 | `phase-1` | 0.2.0 as it was released. The branch has done its work |
-| `phase-2` | The working branch: 0.2.0, the first four tasks of phase 2 and four tasks of its second round, with the fixes of their reviews and of the second review of the importers. The last merge was on 23 December 2026 |
+| `phase-2` | The working branch: 0.2.0 and every task of phase 2, which are the first four, the four of its second round and the import of Vensim's macros. The fixes of their reviews, of the second review of the importers and of the review of the macro reader are in it. The last merge was on 23 December 2026 |
 | Documentation site | The contents of `main`: 0.2.0 |
 
 The last full check before the release passed: 1866 tests, every rule of the specification, the practice notebooks, the lowest supported versions and both documentation sites. The conformance check gave the same result as before for all 173 test models, 47 of them passing. CI passed all 14 jobs on the released commit: the tests on Linux, macOS and Windows, the calls to the data services and the check of outside links.
@@ -21,6 +21,8 @@ After the merges of the second round the checks passed again: 3251 tests and the
 After the merges of 23 December 2026 the checks passed once more: 3798 tests and the 198 rules of specification 0.2, of which 11 are provisional, under Python 3.11, 3.12, 3.13 and 3.14 and with the lowest supported versions. In the conformance check 175 of the 283 test models pass, 15 differ and 85 use what moniac does not read yet. CI passed all 14 jobs on `phase-2` at commit `ee92b1c`.
 
 The second follow-up of T10 was merged later that day, and the checks passed again under the same versions: 3881 tests, and 369 tests that name the 198 rules. The conformance check gave the same numbers. CI passed all 14 jobs on `phase-2` at commit `3740ea8`.
+
+The import of Vensim's macros was merged after that, as the last task of the round, and the checks passed again under the same versions: 4071 tests, and 371 tests that name the 198 rules. In the conformance check 181 of the 283 test models pass, 15 differ and 79 use what moniac does not read yet. CI passed all 14 jobs on `phase-2` at commit `6902fba`.
 
 ## What 0.2.0 adds
 
@@ -76,7 +78,7 @@ The new code was read with the questions of the security review before it was me
 | T10 | The name of an element could hold a line break, a tab, a backslash or two blanks, so a saved model read back as another model, and Python read `"\x73eoul"` in a subscript as `seoul` | One rule for the name of an element (LANG-DIM-1) in Python, SD-Markdown and JSON. A name is what it is after NFKC, and the writer refuses a name that breaks the rule |
 | T10 | `to_xmile()` and `to_pysd()` ended in a `TypeError` for a model with dimensions | A `ModelError` that says how to save the model |
 
-The second round started on 22 December 2026, again with one worker for each task. The maintainer paused it that evening and resumed it an hour later, and the workers went on from the commits they had made for the pause. Three of its tasks are merged and on `phase-2`.
+The second round started on 22 December 2026, again with one worker for each task. The maintainer paused it that evening and resumed it an hour later, and the workers went on from the commits they had made for the pause. Its tasks are all merged and on `phase-2`. T18, T11 and T17 came first.
 
 | Task | Merged as | What it brought |
 |---|---|---|
@@ -158,13 +160,11 @@ After the follow-up a model saved as SD-Markdown reads back as the same model, o
 
 Reading the merged code found one more slow place, fixed on `phase-2` (`9b2e2b8`): a definition without exceptions made a set of every range on its left side, 2 ms for a range of 100,000 elements on every line of a file.
 
-One task of the second round is not merged. Its branch exists only on the computer where the work runs.
+The last task of the second round was the import of Vensim's macros, item 5 of T11. It was merged on 23 December 2026 (`abb4662`) with the fixes of its review, and the six macro models of the test suite pass.
 
-| Task | Branch | State |
-|---|---|---|
-| T11 item 5, Vensim's `:MACRO:` | `voidmain443/t11-modules` | Built on 23 December 2026: `mn.read_vensim` reads the macros of a file, and the six macro models of the test suite pass. An independent review of the branch confirmed 17 findings. A follow-up on the branch merges `phase-2` and fixes them, and the branch is merged after that |
+`mn.read_vensim` reads the `:MACRO:` blocks of a file and the calls of them: a macro of the file is a macro of the model, every call has its own copy of the macro's stocks, and every output after the colon is computed by a macro of its own. What moniac's macros cannot hold, such as a macro with subscripts of its own, is left out with an entry in the import report.
 
-The review of the macro reader found no code, file path or pattern made from the text of a file. 24 models with macros computed the same numbers as the same models written without macros, the six public macro models equal Vensim's reference output, and every limit holds at its number. It confirmed 17 findings, each with a reproduction. Five of them are older than the macro reader, in whole or in part, and show on `phase-2` as well.
+An independent review read the first build before the merge. It found no code, file path or pattern made from the text of a file. 24 models with macros computed the same numbers as the same models written without macros, the six public macro models equal Vensim's reference output, and every limit holds at its number. It confirmed 17 findings, each with a reproduction. Five of them were older than the macro reader, in whole or in part.
 
 | Kind | What the review found |
 |---|---|
@@ -173,9 +173,15 @@ The review of the macro reader found no code, file path or pattern made from the
 | Small files that cost much | Older: the check of macros hashes a whole macro for every call of it, so a file of 111 KB takes 3.3 s to read and twice the file four times as long, and at the limits of SEM-MACRO-3 a file of 2.4 KB takes 2 s and 490 MB at its first run. New: descriptions and units are written once for each output and are in no count, so a file of 22 KB saves as 4.2 MB of Markdown, and six patterns keep memory for each repetition |
 | Lesser | The line of an error after a comment, messages that hold a whole equation or every name, subscripts in a macro that are an error where the guide promises an entry of the report, and tests that pass without what they guard |
 
+After the follow-up a call in a macro means one thing, by a table of the guide, or it is an error. A macro named `GAME` is called, and a table or an input with the name of another macro is a `ParseError` with its line. Text that moniac's equations take and Vensim does not have is a `ParseError` that says what Vensim writes instead: `#` outside quotes, `**`, `==`, `1_000` and the words `if`, `and`, `or`, `not`.
+
+What the reader writes for macros is counted before it is written, so the descriptions and units that outputs repeat stay inside the 5,000,000 characters of a file. The check of macros takes time in proportion to the model, messages show a piece of what a file holds, and the errors of the table are errors of moniac's. SD-Markdown refuses a dimension whose line does not read back, such as one with the element `sou(th` (LANG-LIMIT-1). The limits of SEM-MACRO-3 stand as they were, and the section on limits of the [import guide](https://github.com/voidmain443/moniac/blob/phase-2/docs/en/howto/import-vensim.md) lists what a file at each limit costs. The task file of T11 says for each finding what happens now.
+
+Reading the merged code found one thing more, fixed on `phase-2` (`8f40388`): in a macro, a function whose name has several words was refused as text of Python when the file wrote it in lower case, as in `if then else(...)`.
+
 The [Roadmap](Roadmap) explains the order.
 
-Open in phase 2 besides these tasks:
+Open in phase 2:
 
 - The studio draws no chart and no slider for a variable with dimensions, and it draws the variables of a module one by one, without the module's box. Lookups and data variables cannot have dimensions.
 - XMILE has no modules and macros: `to_xmile()` refuses such a model and says how to save it. The XMILE reader skips conveyor and queue stocks.
@@ -196,7 +202,7 @@ The FRED function was checked against the format that FRED documents and against
 3. Whether version 0.2.0 gets a patch release before 0.3. The reviews of phase 2 found faults that 0.2.0 has too. None of them runs code or reads a file. On `phase-2` the fixes stand among the changes of phase 2, so a patch release needs them moved onto 0.2.0 one by one.
    - Fixed on `phase-2`. A model whose title or a name has 72 letters or more and ends in ` ---` is saved as Markdown that reads back with other settings, and a title built for it adds definitions to the model. The order of `SMOOTHN` and `DELAYN` has no limit, and an order of infinity ends in `OverflowError`. In a Vensim file a name in quotes replaces the same text outside quotes, some passes take time that grows with the square of the file, and a time setting that is not finite is accepted.
    - Fixed on `phase-2` as well, by the second follow-up of T10. `to_markdown()` leaves out a flow that a stock names from its side, so a model made with `m.stock("a", 25, outflows=["out"])` is saved as a model whose stock does not change. Digits other than 0 to 9 are read as numbers in SD-Markdown and in Vensim files. A chain of comparisons in a Vensim file is read as SD-Markdown defines one. The front matter lets errors of YAML through, and aliases in it grow when the model is written as JSON. A file at the limits of nesting ends in `RecursionError` when the caller is deep. An IR document ends in `OverflowError` for a setting of 400 digits and in `ValueError` for a lookup without points.
-   - Found by the review of the macro reader and not fixed yet. In a Vensim file `#` starts a comment in an equation, so `y = 5 # + Time` is read as 5 without a word.
+   - Fixed on `phase-2` as well, by the follow-up of the macro reader. In a Vensim file `#` starts a comment in an equation, so `y = 5 # + Time` is read as 5 without a word.
 4. The decisions of phase 2 below. Each describes how the code on `phase-2` works now; a "no" means a change before 0.3.
 
 From the merges:
@@ -216,7 +222,8 @@ From the probing of the merges of 23 December 2026:
 - A number has the digits 0 to 9 only (LANG-LEX-6), in SD-Markdown and in both readers. The front matter is YAML without anchors and aliases (LANG-DOC-2).
 - The limits of the second follow-up of T10. A reader writes at most 20,000 terms a second time for one file, and 5,000,000 characters of names longer than 32 characters. `to_xmile()` repeats at most 1,000,000 characters for one document. The 250 terms of an equation count a level inside a call as two and a level inside a function over a dimension as five, so some equations that were read before are refused, such as 78 calls around a sum of 170 terms.
 - Questions that the follow-up left open: whether SD-Markdown gets a form for `#` in a unit, for a lookup that extrapolates and for a flow that several stocks name; and whether a number too large for a double is an error, where it is infinity without a word today.
-- The limits of the macro reader, on the branch of T11: 1000 macros in a file, 100 parameters of a macro, and 300,000 nodes that the reader writes for outputs. The first build also had a limit of 200,000 characters for them. The follow-up drops it and counts these characters, with the descriptions and units that each output repeats, in the 5,000,000 characters above. The review measured what the limits of SEM-MACRO-3 allow: a file of 2.4 KB that takes 2 s and 490 MB at its first run.
+- The limits of the macro reader. A file has at most 1000 macros, a macro at most 100 parameters with those that the reader adds, and macros call one another at most 20 deep. The reader writes at most 300,000 nodes for macros beyond those of the file, and the characters that it writes for them, with the descriptions and units that each output repeats, count in the 5,000,000 characters above. The limits of SEM-MACRO-3 are as they were. The guide has the measured cost of a file of 2 to 50 KB at each limit: reading takes up to 2.9 s, and a first run up to 5.0 s or up to 910 MB.
+- How strict the Vensim reader is. It refuses what moniac's equations take and Vensim does not have, with an error that says what Vensim writes: `#` outside quotes, a comma in front of `)`, `1_000`, `**`, `//`, `%`, `==`, `!=`, and the words `if`, `else`, `and`, `or`, `not` where the file has no variable of that name. Before, the reader took these as moniac's own language does. Left open: `dt` in an equation is moniac's time step, the functions that only moniac has are read under moniac's names, and the operators `×`, `÷` and `≤` are read.
 
 T10, named dimensions:
 
@@ -319,4 +326,4 @@ The specification marks eleven rules as provisional. They describe what moniac d
 
 1. Set it up as the [development guide](Development-Guide) describes, switch to `phase-2` and run the tests once.
 2. Open the repository in [Claude Code](https://code.claude.com/docs/en/setup). It reads `CLAUDE.md`, which points to the plan, the decisions and the rules.
-3. Look at the tables under "In progress". The first four tasks of phase 2 and four tasks of the second round, T18, T11, T17 and T10 item 6, are on `phase-2` with the fixes of their reviews. The second follow-up of T10 is on `phase-2` as well. One piece of work is not merged, the import of `:MACRO:` with the fixes of its review, and its branch exists only on the computer where it runs. If the work was stopped there, ask Claude Code to continue the second round: it sends the worker a message that the work resumes. On another computer, start it again from `phase-2`, with the specification under `docs/blueprint/tasks/`: the table above names what the review of the first build found. The task file of T10 lists the 25 findings of the second review of the importers.
+3. Look at the tables under "In progress". Every task of phase 2 is on `phase-2` with the fixes of its reviews: the first four, T18, T17, T11 with the import of `:MACRO:`, and T10 with its two follow-ups. No worker is running, and no branch waits to be merged. What comes next is under "Waiting for a decision": the patch release of 0.2.0, and the security review of phase 2 before 0.3. The task files of T10 and T11 list what the reviews found, with what happens now.
