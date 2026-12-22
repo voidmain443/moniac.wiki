@@ -70,13 +70,13 @@ The new code was read with the questions of the security review before it was me
 | T10 | The name of an element could hold a line break, a tab, a backslash or two blanks, so a saved model read back as another model, and Python read `"\x73eoul"` in a subscript as `seoul` | One rule for the name of an element (LANG-DIM-1) in Python, SD-Markdown and JSON. A name is what it is after NFKC, and the writer refuses a name that breaks the rule |
 | T10 | `to_xmile()` and `to_pysd()` ended in a `TypeError` for a model with dimensions | A `ModelError` that says how to save the model |
 
-The second round started on 22 December 2026, again with one worker for each task, and the maintainer paused it that day. Each worker was told to commit its work in progress on its branch and to wait. Nothing of the second round is pushed.
+The second round started on 22 December 2026, again with one worker for each task. The maintainer paused it that evening and resumed it an hour later, and the workers went on from the commits they had made for the pause. Nothing of the second round is pushed.
 
 | Task | Branch | State |
 |---|---|---|
-| T11, modules and macros | `voidmain443/t11-modules` | Paused at `91e5431`, an early state: modules and macros in the IR and its JSON form, and dotted names such as `labour.population` in equations. The rest of the task is not started, and the tests have not run on it |
-| T18, more built-in functions | `voidmain443/t18-builtins` | Paused before the first change. The worker has settled the arguments and the edge cases of the 19 new functions against the reference outputs of the SDXorg models |
-| T10 item 6, dimensions in the importers | `voidmain443/t10-subscripts` | Paused at `1b344bb`: one new module with the limits on what a file may ask for, not used yet. The Vensim and XMILE readers and the XMILE writer are not started |
+| T11, modules and macros | `voidmain443/t11-modules` | In progress. First in place: modules and macros in the IR and its JSON form, and dotted names such as `labour.population` in equations |
+| T18, more built-in functions | `voidmain443/t18-builtins` | In progress. The arguments and the edge cases of the 19 new functions are settled against the reference outputs of the SDXorg models |
+| T10 item 6, dimensions in the importers | `voidmain443/t10-subscripts` | In progress. The Vensim and XMILE readers and the XMILE writer learn dimensions, with limits on what a file may ask for |
 
 T17 (structure catalog) starts when T11 is merged. The [Roadmap](Roadmap) explains the order.
 
@@ -164,4 +164,4 @@ Specification 0.1 marks ten rules as provisional. They describe what moniac does
 
 1. Set it up as the [development guide](Development-Guide) describes, switch to `phase-2` and run the tests once.
 2. Open the repository in [Claude Code](https://code.claude.com/docs/en/setup). It reads `CLAUDE.md`, which points to the plan, the decisions and the rules.
-3. Look at the tables under "In progress". The first four tasks of phase 2 are on `phase-2`. The second round is paused, and its branches exist only on the computer where it started. There, ask Claude Code to continue the second round: it sends each worker the message that the work resumes. On another computer, start the three tasks again from `phase-2` with their specifications.
+3. Look at the tables under "In progress". The first four tasks of phase 2 are on `phase-2`. The second round is in progress, and its branches exist only on the computer where it runs until they are merged. If the work was stopped there, ask Claude Code to continue the second round: it sends each worker a message that the work resumes. On another computer, start the three tasks again from `phase-2` with their specifications.
