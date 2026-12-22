@@ -9,14 +9,14 @@ The state on 22 December 2026. Change this page whenever the state changes.
 | PyPI | 0.2.0, published on 22 December 2026 |
 | `main` | 0.2.0 |
 | `phase-1` | 0.2.0 as it was released. The branch has done its work |
-| `phase-2` | The working branch: 0.2.0, the first four tasks of phase 2 and two tasks of its second round, all merged on 22 December 2026 |
+| `phase-2` | The working branch: 0.2.0, the first four tasks of phase 2 and three tasks of its second round, all merged on 22 December 2026 |
 | Documentation site | The contents of `main`: 0.2.0 |
 
 The last full check before the release passed: 1866 tests, every rule of the specification, the practice notebooks, the lowest supported versions and both documentation sites. The conformance check gave the same result as before for all 173 test models, 47 of them passing. CI passed all 14 jobs on the released commit: the tests on Linux, macOS and Windows, the calls to the data services and the check of outside links.
 
 The working branch passed the same checks after the merges: 2536 tests, the 155 rules of specification 0.2, the types, the package layers and both documentation sites. The six practice notebooks ran in the JupyterLite site of the documentation, in a browser. The conformance check covers XMILE files as well since T12: of 283 test models 123 pass, 12 differ and 143 use what moniac does not read yet, mostly subscripts. CI passed all 14 jobs on `phase-2` at commit `25d0513`: the tests on Linux, macOS and Windows, the lowest supported versions, the notebooks, the calls to the data services and the links.
 
-After the two merges of the second round the checks passed again: 3074 tests and the 190 rules of specification 0.2, of which 11 are provisional. In the conformance check 125 of the 283 test models pass, 13 differ and 140 use what moniac does not read yet. CI passed all 14 jobs on `phase-2` at commit `7d87261`, which holds both merges.
+After the merges of the second round the checks passed again: 3251 tests and the 192 rules of specification 0.2, of which 11 are provisional, under Python 3.11, 3.12, 3.13 and 3.14. In the conformance check 125 of the 283 test models pass, 13 differ and 140 use what moniac does not read yet. CI passed all 14 jobs on `phase-2` at commit `5aaec7a`, which holds the three merges and the fixes of the T11 review. The run at `e294028` had failed on its two Python 3.11 jobs, for the diagram that the table below names.
 
 ## What 0.2.0 adds
 
@@ -72,37 +72,62 @@ The new code was read with the questions of the security review before it was me
 | T10 | The name of an element could hold a line break, a tab, a backslash or two blanks, so a saved model read back as another model, and Python read `"\x73eoul"` in a subscript as `seoul` | One rule for the name of an element (LANG-DIM-1) in Python, SD-Markdown and JSON. A name is what it is after NFKC, and the writer refuses a name that breaks the rule |
 | T10 | `to_xmile()` and `to_pysd()` ended in a `TypeError` for a model with dimensions | A `ModelError` that says how to save the model |
 
-The second round started on 22 December 2026, again with one worker for each task. The maintainer paused it that evening and resumed it an hour later, and the workers went on from the commits they had made for the pause. Two of its tasks are merged and on `phase-2`.
+The second round started on 22 December 2026, again with one worker for each task. The maintainer paused it that evening and resumed it an hour later, and the workers went on from the commits they had made for the pause. Three of its tasks are merged and on `phase-2`.
 
 | Task | Merged as | What it brought |
 |---|---|---|
 | T18, more built-in functions | `3e89b1b` | 19 functions: a conveyor and a queue (`DELAY_CONVEYOR`, `QUEUE_FIFO`), `ACTIVE_INITIAL`, four functions that read a lookup forward, backward, inverted or as an area, `GET_DATA_AT_TIME`, seven random distributions, three vector functions and `ALLOCATE_BY_PRIORITY` |
 | T11, modules and macros | `144631a` | `module` blocks with input and output ports, `module NAME from "ID"`, `macro` blocks, `mn.Module`, `Model.module` and `Model.macro`, names with dots such as `retailer.orders`, a module as one box in `m.diagram()`, and the library model `solow_population` |
+| T17, structure catalog | `e294028` | `moniac.patterns` with 19 structures as modules, from exponential growth and the delays to stock management, Bass diffusion, SIR and debt dynamics, and a catalog with a generated page for each in both languages: both diagrams, the behaviour, the equations, a thought experiment and the sources |
 
-Reading the two before their merges found three things. Each is fixed in its merge, with a test.
+Reading each of them before its merge found what follows. Each is fixed in its merge, with a test.
 
 | Task | What was wrong | Now |
 |---|---|---|
 | T18 | `LOOKUP_AREA` between two equal bounds at infinity gave NaN | 0, as its rule says |
 | T18 | The reader of IR documents took any value as the site of a call, which the compiler writes into the code it generates | The site is a whole number from 1, and a document with anything else is refused |
 | T11 | The error for an argument that must name a lookup said "the first argument" for any place | It names the place of the argument |
+| T17 | The causal loop diagram on the catalog page of `stock_management` drew all four stages of the beer game, too large to read | The diagram of a page shows the module of the page and what stands around it |
+| T17 | With Korean as the language, a causal loop diagram of a model showed English names where the stock-and-flow diagram shows Korean labels. This is older than T17 | A causal loop diagram of a model shows labels in the language of the diagram |
+| T17 | One loop marker in one diagram of the catalog stood in another place under Python 3.11 than under Python 3.12 and later, whose built-in `sum` rounds floats in another way. CI failed on its two Python 3.11 jobs | The layout sums with `math.fsum` (`caa163b`), and a diagram is the same under every supported Python |
 
-A security review of the T11 merge followed. It found no code execution, no file access and no HTML injection, and it confirmed ten problems, each with a reproduction. They are not fixed yet, and none of it is in a published version. [The task file](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/tasks/T11-modules-macros.md) lists all ten.
+A security review of the T11 merge followed. It found no code execution, no file access and no HTML injection, and it confirmed ten problems, each with a reproduction. All ten are fixed on `phase-2` (`5aaec7a`), each with a rule and tests, and none of it was in a published version. [The task file](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/tasks/T11-modules-macros.md) lists all ten and what happens now.
+
+| Kind | What the review found | Now |
+|---|---|---|
+| Growth without a limit | A module that copies itself doubles with every line: thirteen lines give 8192 elements. The limit of a macro counts one call, so ten calls in a file of 5 KB expand to 512,011 hidden elements and take 625 MB | A module cannot hold a copy of itself. The `from` lines of one document add at most 100,000 elements and modules, and the macro calls of one model copy at most 100,000 elements. Each is an error that names the line, before the memory is taken |
+| Wrong numbers without an error | A later block of a module made with `from` reads a variable outside the module where the copy brought one of that name, and it replaces a member of the copy without the error "defined twice". A lookup with the name of a built-in function takes the calls of that function in a macro and in a module made from a library model | A later block knows every member that the copy brought, and defining one of them again is the error "defined twice". A lookup under the name of a function that a macro or a library module calls is an error |
+| Slow checks | Checking macros and reading the members of a module take time that grows with the square of their number: 39 s for 4000 macros, and 13 s for 20,000 members | 0.03 s for 2000 macros and 0.8 s for 20,000 members |
+| IR documents | The trees of a macro are used unchecked: an unknown operator runs as `+`, and the end of a flow that is no name is written into saved text as an equation. A module `plant.line1` and a variable `plant__line1` are both accepted | An IR document is checked when it is read: operators, comparisons, points and every name. Whatever it holds, the error is `ModelError`, and the two names together are refused |
+
+Probing the merged fixes found more growth without a limit. The merge closed what follows, with a rule and tests.
+
+| What was wrong | Now |
+|---|---|
+| The limit of copies counted elements only. Two modules that hold nothing but modules, each given a copy of the other in turn, made 2,692,538 modules from 60 lines, and four more pairs of lines took 18 GB | The limit counts modules too |
+| The path of a module stands in the path of everything inside it and in every name that an equation there writes. A module with a name of 10,000 characters took 318 MB for 10,000 members, and 122 s and 407 MB for one equation of 8000 names, from a document of 58 KB | The path of a module has at most 200 characters, and modules nest at most 20 deep, in a document, in a program and in an IR document |
+| A copy writes the name of every element again: ten levels of two copies of an element with a name of 10,000 characters took 90 MB to read, from a document of 10.6 KB | The paths of what the `from` lines of a document add have at most 5,000,000 characters in all |
+| The fixes were tested under Python 3.14 only. Under Python 3.11 and 3.12 a long sum still ended in Python's `RecursionError` | `EquationError` under every supported Python |
+
+One thing of this kind is still open. The limits count elements, modules and the characters of paths, and not the equations that come with a copy: ten levels of two copies of a module with one equation of 2000 terms make 4094 elements from a document of 12.6 KB, which takes 18 minutes and 1 GB. The calls of a macro copy equations and names in the same way. The fix is in progress on the branch of T11.
+
+A security review of T10 item 6 followed on its branch, before the merge. It found no code execution and no access to files or to the network, and it confirmed ten groups of problems, each with a reproduction: six in the new code, and four that were there before and that a hostile file reaches. The fixes are in progress on the branch. One of the older ones is in version 0.2.0: see "Waiting for a decision".
 
 | Kind | What the review found |
 |---|---|
-| Growth without a limit | A module that copies itself doubles with every line: thirteen lines give 8192 elements. The limit of a macro counts one call, so ten calls in a file of 5 KB expand to 512,011 hidden elements and take 625 MB |
-| Wrong numbers without an error | A later block of a module made with `from` reads a variable outside the module where the copy brought one of that name, and it replaces a member of the copy without the error "defined twice". A lookup with the name of a built-in function takes the calls of that function in a macro and in a module made from a library model |
-| Slow checks | Checking macros and reading the members of a module take time that grows with the square of their number: 39 s for 4000 macros, and 13 s for 20,000 members |
-| IR documents | The trees of a macro are used unchecked: an unknown operator runs as `+`, and the end of a flow that is no name is written into saved text as an equation. A module `plant.line1` and a variable `plant__line1` are both accepted |
+| A saved model that reads back as another model | A title or a name of 72 letters or more that ends in ` ---` is folded onto a line of its own when the model is saved as Markdown, and the reader ends the front matter there. The settings of the run fall back to their defaults, and a title can add definitions to the model. Version 0.2.0 has this fault |
+| A check that a file passes | An XMILE file in UTF-32 gets a document type past the check that refuses one, and its entities are expanded: 400 KB become 6,000,000 letters. Nothing is fetched from outside |
+| Wrong numbers without a report | A subscript in quotes that holds a parenthesis reads another element. The attributes `moniac:part` and `moniac:eqn` replace what the elements of the file say. An element named `Time` or `PI` replaces that name in every equation. A name in quotes such as `"x-y"` replaces `x-y` in plain text, and a lookup named `ABS` takes the calls of the function |
+| Growth without a limit | Files of a few hundred bytes take seconds and hundreds of megabytes, because the limits of the guide are asked of one thing at a time: two ranges of 50,000 elements take 15 s, and a sum over four dimensions of 60 elements builds 12,960,000 numbers at the run |
+| Errors that are not moniac's | `RecursionError`, `ValueError`, `SyntaxError` and `OverflowError` from nested ranges, nested parentheses, numbers of thousands of digits and settings such as a save step of infinity |
+| Slow reading | Six places take time that grows with the square of the file, and three more in the code of dimensions: a dimension of 40,000 elements takes 13.6 s to read |
 
 The rest of the second round is on branches that exist only on the computer where the work runs.
 
 | Task | Branch | State |
 |---|---|---|
-| T11, the fixes of its review | `voidmain443/t11-modules` | In progress. "Waiting for a decision" below has the decisions for the fixes |
-| T10 item 6, dimensions in the importers | `voidmain443/t10-subscripts` | Done on its branch, and under review before the merge. The Vensim and XMILE readers, the XMILE writer and the PySD bridge know dimensions, and 175 of the 283 test models pass there |
-| T17, structure catalog | `voidmain443/t17-patterns` | Done on its branch: `moniac.patterns` with 19 structures as modules, and a generated catalog page for each in both languages. Its figures and five glossary entries are being finished before the merge |
+| T11, the size of what copies add | `voidmain443/t11-modules` | In progress: limits that count the equations and the names that copies bring, and cheaper copies |
+| T10 item 6, dimensions in the importers | `voidmain443/t10-subscripts` | Done on its branch, where the Vensim and XMILE readers, the XMILE writer and the PySD bridge know dimensions and 175 of the 283 test models pass. The fixes of its review are in progress, and the merge follows them |
 | T11 item 5, Vensim's `:MACRO:` | none yet | Starts when T10 item 6 is merged, because both change the Vensim reader |
 
 The [Roadmap](Roadmap) explains the order.
@@ -125,7 +150,8 @@ The FRED function was checked against the format that FRED documents and against
 
 1. Whether CI may call FRED and KOSIS every week. It does so when the repository has secrets named `FRED_API_KEY` and `KOSIS_API_KEY`, each with the maintainer's own key (`gh secret set FRED_API_KEY`). Read FRED's terms of use first.
 2. Whether the `pypi` environment on GitHub gets a required reviewer. Without one, the push of a `v*` tag publishes at once.
-3. The decisions of phase 2 below. Each describes how the code on `phase-2` works now; a "no" means a change before 0.3.
+3. Whether version 0.2.0 gets a patch release before 0.3. The review of the importers found one fault that is in 0.2.0: a model whose title or a name has 72 letters or more and ends in ` ---` is saved as Markdown that reads back with other settings, and a title built for it adds definitions to the model. A file from someone else that is read with `read_vensim` and saved with `save` reaches it. It runs no code. The fix is in progress on the branch of T10.
+4. The decisions of phase 2 below. Each describes how the code on `phase-2` works now; a "no" means a change before 0.3.
 
 From the merges:
 
@@ -180,7 +206,28 @@ T11, modules and macros:
 - `module NAME from "ID"` takes a module that the document defines above the line before a library model of that id. A library model that becomes a module loses its settings, its title and its thought experiments, and keeps its labels.
 - `m.diagram()` draws a module as one box with its ports, and `expand=` opens it.
 - The writer refuses a model in which a nearer element of the same name hides the element that an equation means.
-- The decisions for the fixes of the review, which are being built. A module cannot hold a copy of itself. The `from` lines of one document add at most 100,000 elements, and the macro calls of one model at most 100,000 hidden elements. A later block of a module made with `from` knows every member of the copy, and defining one of them again is the error "defined twice". A macro that calls a function whose name is a lookup of the model is an error, and so is a document in which a module made from a library model would find a lookup under the name of a function that the library model calls.
+- The limits that the fixes of the review brought, none of them a provisional rule. A module cannot hold a copy of itself. The `from` lines of one document add at most 100,000 elements and modules, with paths of at most 5,000,000 characters, and the macro calls of one model copy at most 100,000 elements. Modules nest at most 20 deep and the path of a module has at most 200 characters, in a program and in an IR document as in a document. At the limit of copies a document of 838 characters takes 5 s to read.
+- A macro that calls a function whose name is a lookup of the model is an error, and so is a document in which a module made from a library model would find a lookup under the name of a function that the library model calls.
+- A later block of a module made with `from` may add ports to it. It may also define a lookup there with the name of a function that the copy calls: the copy keeps its function, the block's own equations call the lookup, and such a model cannot be saved as text.
+
+T10 item 6, dimensions in the importers. These are the decisions for the fixes of its review, which are being built:
+
+- Reading a file ends in an error of moniac's or in a model that computes what the file says, in a time that grows with the size of the file. The limits of the guide hold for a file as a whole, with the same numbers in both readers.
+- The front matter of a saved model ends only at a line that is `---` or `...` with nothing before it, and the writer breaks no value over lines.
+- The XMILE reader decodes the bytes itself, checks the decoded text for a document type and gives the XML parser that text.
+- A reserved name such as `Time` keeps its meaning where an element has that name, a name in quotes is replaced only where an equation writes it in quotes, and a name that a reader makes is never the name of a function. Each such case is an entry of the import report, and an error under `strict=True`.
+- Two limits of the engine, which plain model text reaches too: one expression builds at most 10,000,000 numbers at a time, and a run saves at most 100,000,000 values. Both are errors before the memory is taken.
+
+T17, structure catalog:
+
+- The public names: `moniac.patterns`, imported as `pt` and reachable as `mn.patterns`; a function for each structure (`pt.stock_management(m, "retailer", demand=...)`) and its class (`pt.StockManagement`); `pt.Pattern`, `pt.catalog()` and `pt.names()`.
+- A parameter given as a number is a constant of the module with the name of the keyword (`retailer.delay`), which a run can change. A parameter given as an expression is an auxiliary.
+- A module has no label of its own. The label of a member keeps the module's name (`retailer.재고`), and a module drawn as a box keeps its name and the names of its ports in every language.
+- The material delay of order n and the aging chain are stocks with names of their own, not one stock over a dimension.
+- `pt.stock_management` ships `MIN(demand, inventory / shipment_time)` and keeps no backlog, so the beer game with the defaults amplifies little: for a step in demand from 4 to 8 the orders of the four stages peak at 8.7, 9.2, 9.6 and 10.0. A stage with a backlog would be a structure of a later batch.
+- The defaults of `overshoot_and_collapse` are chosen for a clear overshoot and are not calibrated to data. The ports of the delays are named `actual`, `perceived` and `expected`, and `debt_ratio` has the unit of time.
+- The Korean terms that the glossary gained: 공동 흐름 (co-flow), 추세 외삽 (trend extrapolation), 학습 곡선 (learning curve), 시장 점유율 (market share) and 부채 동학 (debt dynamics).
+- `CLAUDE.md` names `scripts/make_catalog.py` among the generators to run after a change.
 
 T05, split of the diagram code:
 
@@ -202,6 +249,9 @@ T05, split of the diagram code:
 - The 19 functions of T18 have no method forms (`x.delay_conveyor(...)`), and the prompt of `mn.llm` mentions neither them nor modules and macros.
 - `m.links()` takes 72 s for a model of 5000 variables and `m.diagram()` 85 s for one of 2000. Both are older than phase 2.
 - A unit with an unbalanced parenthesis is written into saved text that does not read back.
+- The stock-and-flow diagram on the catalog page of `stock_management` is small at the width of a page, because the other three stages stand beside it as boxes. A Korean chart shows a unit in Korean only where moniac knows the word, so some units mix the two languages (`tasks/일`).
+- The place of a loop marker in a diagram is chosen among candidates that tie, so one last digit of a sum can still move it. `math.fsum` makes the sums the same under every Python; choosing by whole numbers would remove the tie and change many figures.
+- CI runs the tests under four versions of Python. A worker's own checks ran under one, and both failures of the second round showed under another: run the oldest and the newest before a merge.
 
 ## Questions to settle before 1.0
 
@@ -211,4 +261,4 @@ The specification marks eleven rules as provisional. They describe what moniac d
 
 1. Set it up as the [development guide](Development-Guide) describes, switch to `phase-2` and run the tests once.
 2. Open the repository in [Claude Code](https://code.claude.com/docs/en/setup). It reads `CLAUDE.md`, which points to the plan, the decisions and the rules.
-3. Look at the tables under "In progress". The first four tasks of phase 2 and two tasks of the second round, T18 and T11, are on `phase-2`. The rest of the second round is in progress, and its branches exist only on the computer where it runs until they are merged. If the work was stopped there, ask Claude Code to continue the second round: it sends each worker a message that the work resumes. On another computer, start what is not merged again from `phase-2`, with the specifications under `docs/blueprint/tasks/`: the fixes of the T11 review, T10 item 6, T17 and the import of `:MACRO:`.
+3. Look at the tables under "In progress". The first four tasks of phase 2 and three tasks of the second round, T18, T11 and T17, are on `phase-2`. The rest of the second round is in progress, and its branches exist only on the computer where it runs until they are merged. If the work was stopped there, ask Claude Code to continue the second round: it sends each worker a message that the work resumes. On another computer, start what is not merged again from `phase-2`, with the specifications under `docs/blueprint/tasks/`: the size of what copies add in T11, T10 item 6 with the fixes of its review, and the import of `:MACRO:`. The task files of T11 and T10 hold what the reviews found.
