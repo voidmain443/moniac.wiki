@@ -9,7 +9,7 @@ The state on 23 December 2026. Change this page whenever the state changes.
 | PyPI | 0.2.0, published on 22 December 2026 |
 | `main` | 0.2.0 |
 | `phase-1` | 0.2.0 as it was released. The branch has done its work |
-| `phase-2` | The working branch: 0.2.0 and every task of phase 2, which are the first four, the four of its second round and the import of Vensim's macros. The fixes of their reviews, of the second review of the importers and of the review of the macro reader are in it. The last merge was on 23 December 2026 |
+| `phase-2` | The working branch: 0.2.0 and every task of phase 2, which are the first four, the four of its second round and the import of Vensim's macros. The fixes of their reviews, of the second review of the importers and of the review of the macro reader are in it, and so are the fixes of the review of phase 2 as a whole, for all three of its areas. The last merge was on 23 December 2026 |
 | Documentation site | The contents of `main`: 0.2.0 |
 
 The last full check before the release passed: 1866 tests, every rule of the specification, the practice notebooks, the lowest supported versions and both documentation sites. The conformance check gave the same result as before for all 173 test models, 47 of them passing. CI passed all 14 jobs on the released commit: the tests on Linux, macOS and Windows, the calls to the data services and the check of outside links.
@@ -23,6 +23,10 @@ After the merges of 23 December 2026 the checks passed once more: 3798 tests and
 The second follow-up of T10 was merged later that day, and the checks passed again under the same versions: 3881 tests, and 369 tests that name the 198 rules. The conformance check gave the same numbers. CI passed all 14 jobs on `phase-2` at commit `3740ea8`.
 
 The import of Vensim's macros was merged after that, as the last task of the round, and the checks passed again under the same versions: 4071 tests, and 371 tests that name the 198 rules. In the conformance check 181 of the 283 test models pass, 15 differ and 79 use what moniac does not read yet. CI passed all 14 jobs on `phase-2` at commit `6902fba`.
+
+The review of phase 2 as a whole read that commit, and the fixes of its third area were merged the same day. The checks passed again under the same versions: 4182 tests, and 381 tests that name the 199 rules, of which 11 are provisional. The conformance check gave the same numbers. CI passed all 14 jobs on `phase-2` at commit `ecd2a5b`.
+
+The fixes of the other two areas followed that day in three merges: the numbers and the runs of the engine, then its readers, units and messages, then the files in and out. The checks passed again after each merge under the same versions. With three fixes that followed the last merge there are 4605 tests, and 434 tests that name the 202 rules, of which 11 are provisional. The conformance check gave the same numbers. CI passed all 14 jobs on `phase-2` at commit `aa51a0e`.
 
 ## What 0.2.0 adds
 
@@ -139,7 +143,7 @@ Probing the merges of 23 December 2026 found four more things. Each is fixed on 
 
 | What was wrong | Now |
 |---|---|
-| The order of `SMOOTHN` and `DELAYN` had no limit, and every stage is a hidden stock: a document of 53 bytes with an order of 40,000 took 2.8 s and 75 MB to compile. An order of infinity ended in Python's `OverflowError`. Version 0.2.0 has both faults | The stateful functions of one model add at most 100,000 hidden elements in all (FN-STATE-2, `2a4c977`) |
+| The order of `SMOOTHN` and `DELAYN` had no limit, and every stage is a hidden stock: a document of 53 bytes with an order of 40,000 took 2.8 s and 75 MB to compile. An order of infinity ended in Python's `OverflowError`. Version 0.2.0 has both faults | The stateful functions of one model add at most 100,000 hidden elements in all (FN-STATE-2, `2a4c977`); the review of phase 2 lowered the number to 20,000 |
 | Nothing counted the values that the variables of a model hold. A constant of 32^5 values whose parts are numbers, in a document of 2.2 KB, took 13.7 s and 1.4 GB to read, and twenty auxiliaries of 64,000 values took 330 MB for a run of two steps | The variables with dimensions of one model hold at most 2,000,000 values in all (SEM-DIM-8, `57ed0b5`). A model at the limit reads and compiles in 0.3 s and runs two steps in about a second with 770 MB |
 | The dimensions of one variable had no limit. A variable over 70 dimensions of one element holds one value, so no limit on sizes saw it, and NumPy has no array of more than 64 dimensions: reading and running ended in NumPy's `ValueError`. 4400 dimensions of ten elements ended in Python's own, for a number too long to print | A variable has at most 16 dimensions, and an expression brings at most 16 together (SEM-DIM-9, `768769e`). The public test models use at most four |
 | The time bounds of the hardening tests were set on a laptop, and a machine of CI under coverage is about five times slower: one run of CI failed on a bound | Each run measures the speed of the machine, and the bounds follow it (`06923cd`) |
@@ -187,7 +191,47 @@ Open in phase 2:
 - XMILE has no modules and macros: `to_xmile()` refuses such a model and says how to save it. The XMILE reader skips conveyor and queue stocks.
 - Non-negative stocks of XMILE are not implemented, so a typical Stella file loads with entries marked "skipped" in its import report.
 - The practice notebooks ran in the JupyterLite site with a browser on one computer. Nothing was run in Google Colab, and the `Lite` workflow runs for the first time when it reaches `main`.
-- Phase 2 gets a security review of its own before 0.3 is released, as 0.2.0 did. It started on 23 December 2026 on commit `6902fba`, in three areas: the code that computes a model, the readers and writers of files, and what reaches a page, a site or CI. Its findings will be recorded in the task documents on `phase-2`.
+- The security review of phase 2 is done, and its fixes are merged. The next section says what it found. The limits that the fixes chose wait for the maintainer, under "Waiting for a decision".
+
+Two workers started on the first three items on 23 December 2026 on the maintainer's computer, each in a worktree and a branch of its own: `p2-studio-dims-modules` (the studio) and `p2-xmile-stocks-modules` (modules, macros and non-negative stocks of XMILE). Their work reaches GitHub when it is merged.
+
+## The review of phase 2 on 23 December 2026
+
+Phase 2 got a security review of its own before 0.3, as 0.2.0 did. Three reviewers read commit `6902fba` without changing it, each one area: the code that computes a model, the files in and out, and what reaches a page, a site or CI. Each finding has a reproduction, which was run again before the finding was recorded. [The record](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/reviews/2026-12-23-phase-2-review.md) in the repository lists every finding with its smallest input, whether 0.2.0 has it too, and what was decided for it.
+
+What held: no text of a model ran code, read or wrote a file, or reached the generated program outside the whitelist. No file made moniac open another file, a socket or a process. No markup of a model reached a page, and the studio's server answered this computer only, and only with the token.
+
+| Area | Findings | In 0.2.0 too | State |
+|---|---|---|---|
+| The engine | 22: three wrong numbers, four errors that are not moniac's, six costs, nine of tests and documents | 18 | Fixed, checked against the code before and merged. Two of them ended with the fixes of the third area, and two are corrections of the rules |
+| Files in and out | 17: nine wrong numbers, four errors, two costs, two of tests and documents | 3 | Fixed, checked against the code before and merged. Two are faults of the engine and were fixed there |
+| Pages, sites and CI | 12: one of security, a low one, six errors, three costs, two of tests and documents | 11 | Fixed, checked against the code before and merged |
+
+The security finding: `moniac run` and `moniac studio` printed the message of an error as it was, and some messages held a line of the model, so control characters of a model file reached the terminal. It is fixed.
+
+The wrong numbers come without an error, so a user does not notice them.
+
+- Three are in 0.2.0 too. A run that gives the order of `SMOOTHN` or `DELAYN` another value computes with the order that the model has: `m.run(n=3)` gives the numbers of `m.run()`. `MIN`, `MAX` and `RAMP` with an argument of NaN give a number in a single run and NaN in an ensemble. A whole number written in a call is an integer, so `MODULO(1, 0)` is 0 where `1 % 0` is NaN.
+- Seven came with phase 2, in the code that reads and writes files. In a Vensim file: a marked subscript inside a definition that is read part by part, a `{` that never closes and drops the rest of the file, and `"FINAL TIME"` written in quotes. In XMILE: a variable with the name of a built-in after `to_xmile()`, `MEAN` and `SIZE` around another array function, a variable with the name of a setting, and the `<multiplier>` of a flow and the settings of a model itself, which are passed over without a word.
+- One is in the PySD model only: `to_pysd()` gives other numbers for `NOT` inside arithmetic, for `VMAX` and `VMIN` along one dimension and for a lookup named `int` or `init`. The numbers of `m.run()` are right.
+
+The fixes of the third area were compared with the code before them. The new search for feedback loops gives the same loops on 240,000 random graphs. Of 534 diagrams, 524 are the same to the byte, and the ten others are diagrams of random models with a link longer than 2,400 units. No number changed in the library models, the structures of `moniac.patterns`, 2,400 runs of random models and the 277 public test files.
+
+Three workers fixed the rest on the maintainer's computer, each in a worktree and a branch of its own: `p2-fix-engine-numbers` (the numbers and the runs), `p2-fix-engine-readers` (the readers, the units and the messages) and `p2-fix-files` (files in and out). Each branch was compared with the code before it and then merged, one at a time, with every check after each merge. On the merged code the reviewers' reproductions show no finding but two of the engine. Those two were mistakes of the rules, so the rules are corrected and the code stands.
+
+The comparison ran 2,735 models: the library, the structures of `moniac.patterns`, the 277 public test files, and random models with dimensions, macros, modules and random functions, 300 of them as ensembles. The fixes of the readers and of the files changed no number. After the fixes of the numbers 2,579 runs are the same. In 110 a model runs that ended in an error, in 41 a NaN shows that was hidden before, and 5 differ in the sign of a zero.
+
+The code before and after the readers' fixes also read 600,000 texts. What a reader takes changed in two things: a constant with infinity in one of its parts reads now, and a form feed is a blank between words and an error inside a subscript.
+
+The 278 public model files were read before and after the fixes of the files, each with and without `strict=True`. 265 read as before. Four that were an error pass the import, and their first run names the function that moniac does not have. Five have another error text, and four have a shorter message under `strict=True`, which shows three entries of the report.
+
+The check of the files' fixes found two kinds of lines of a Vensim file that took the square of their length to read, new in the branch, and the worker mended them before the merge. 26 shapes of a line of a Vensim file and 18 of an XMILE file take time in proportion to their length.
+
+Checking the merged code once more found one fault that the last merge brought: `to_pysd()` ended in `RecursionError` for a sum of 330 terms and more, where it raised a `ModelError` before. It is fixed on `phase-2`, with a test.
+
+CI then failed in one of its 14 jobs, on macOS under Python 3.13, in a time test of the files' fixes. Two steps still took the square of a number that a file can make large. For every variable the reader of Vensim went through all the ranges that have its elements, so 24,000 ranges of one element with a variable each took 6.5 s to read; they take 0.9 s. And `from_ir` copied the dimensions of the model for each dimension that it added: 32,000 dimensions took 1.8 s and take 0.06 s. Both are fixed on `phase-2`, with a test. The reader before and after the fix read 24,000 random files in which several ranges have the same elements, and every model, report and error is the same.
+
+Reading more shapes then found the same fault where a key of a thought experiment or of a run names one element of a constant, as in `capacity[provinces]`: every such key copied the dimensions of the model. A document with 32,000 of these keys took 2 s to check, and a run with them took 2 s; they take 0.06 s and 0.2 s. This is fixed on `phase-2` too, with a test.
 
 ## Data services and API keys
 
@@ -203,7 +247,9 @@ The FRED function was checked against the format that FRED documents and against
    - Fixed on `phase-2`. A model whose title or a name has 72 letters or more and ends in ` ---` is saved as Markdown that reads back with other settings, and a title built for it adds definitions to the model. The order of `SMOOTHN` and `DELAYN` has no limit, and an order of infinity ends in `OverflowError`. In a Vensim file a name in quotes replaces the same text outside quotes, some passes take time that grows with the square of the file, and a time setting that is not finite is accepted.
    - Fixed on `phase-2` as well, by the second follow-up of T10. `to_markdown()` leaves out a flow that a stock names from its side, so a model made with `m.stock("a", 25, outflows=["out"])` is saved as a model whose stock does not change. Digits other than 0 to 9 are read as numbers in SD-Markdown and in Vensim files. A chain of comparisons in a Vensim file is read as SD-Markdown defines one. The front matter lets errors of YAML through, and aliases in it grow when the model is written as JSON. A file at the limits of nesting ends in `RecursionError` when the caller is deep. An IR document ends in `OverflowError` for a setting of 400 digits and in `ValueError` for a lookup without points.
    - Fixed on `phase-2` as well, by the follow-up of the macro reader. In a Vensim file `#` starts a comment in an equation, so `y = 5 # + Time` is read as 5 without a word.
-4. The decisions of phase 2 below. Each describes how the code on `phase-2` works now; a "no" means a change before 0.3.
+   - Found by the review of phase 2 as a whole: 32 of its 51 findings are in 0.2.0 too, a few of them counted in two areas. All of them are fixed on `phase-2`. Three are wrong numbers: the order of `SMOOTHN` and `DELAYN` that a run gives is ignored, `MIN`, `MAX` and `RAMP` differ between a single run and an ensemble for NaN, and a whole number in a call is an integer. The rest are errors that are not moniac's, messages as long as the input, small inputs that take seconds, and documents that say what the code does not do. The security finding, control characters that reach the terminal, is among them.
+4. When 0.3 is released. Every task of phase 2 and the fixes of its review are on `phase-2`, where the version is still 0.2.0. The release can wait for the items under "Open in phase 2", or come first with those limits named in the changelog. A release is a push of `main` and of a `v*` tag, and the maintainer approves each of them.
+5. The decisions of phase 2 below. Each describes how the code on `phase-2` works now; a "no" means a change before 0.3.
 
 From the merges:
 
@@ -215,7 +261,7 @@ From the merges:
 
 From the probing of the merges of 23 December 2026:
 
-- Four limits of the engine. The stateful functions of one model add at most 100,000 hidden elements, and its variables with dimensions hold at most 2,000,000 values. A variable has at most 16 dimensions. The copies of modules and the calls of macros bring equations of at most 300,000 nodes. Each is an error before the memory is taken, and none is a provisional rule.
+- Four limits of the engine. The stateful functions of one model add at most 20,000 hidden elements (100,000 before the review of phase 2), and its variables with dimensions hold at most 2,000,000 values. A variable has at most 16 dimensions. The copies of modules and the calls of macros bring equations of at most 300,000 nodes. Each is an error before the memory is taken, and none is a provisional rule.
 - A saved value of a run costs 20 to 24 bytes in a table of many rows and 176 to 207 bytes in a table of two rows, so the 100,000,000 values that SEM-RUN-5 allows can take 2 GB and more. The number stands as it is. Lowering it, or counting the columns as well, is open.
 - What SD-Markdown cannot write (LANG-LIMIT-1). A flow that a stock names is written as an end of the flow. Where the saved model would compute other numbers or would not read back, `to_markdown()`, `to_text()` and `save()` to `.md` raise a `ModelError` that says to save the IR's JSON: a flow that two stocks name on one side, a lookup that extrapolates, a variable given for a subrange, and a unit that does not read back as the same unit, such as one with `#` or a bracket. Eleven Vensim models and four XMILE models of the public test suite read, run and save as JSON or XMILE, and cannot be saved as SD-Markdown. What is only shown is still left out.
 - Comparisons in a row, such as `3 > 2 > 1`. The XMILE reader groups them from the left, as the standard says (section 3.3.1), and records it in the import report. Vensim's documentation gives the comparisons one level and does not say how a row is grouped, so the Vensim reader refuses a row with an error that asks for parentheses. Running Vensim on `IF THEN ELSE(3 > 2 > 1, 1, 0)` would settle it.
@@ -293,6 +339,44 @@ T17, structure catalog:
 - The Korean terms that the glossary gained: 공동 흐름 (co-flow), 추세 외삽 (trend extrapolation), 학습 곡선 (learning curve), 시장 점유율 (market share) and 부채 동학 (debt dynamics).
 - `CLAUDE.md` names `scripts/make_catalog.py` among the generators to run after a change.
 
+From the review of phase 2, in the fixes of the pages, the sites and CI:
+
+- A position of a diagram is two finite numbers from -500,000 to 500,000. Another value in `layout:` or in a layout file is ignored, and `positions=` raises a `ValueError`.
+- A diagram compares a link with the others at 300 points at most and makes 3,000,000,000 comparisons at most; after that a link no longer looks at the links drawn before it. The search for a layout runs for a model whose variables and links are 1,000 together at most.
+- A chart draws 24 lines on an axis, and the legend says how many there are in all.
+- A message cuts every text value at 400 characters and takes control characters out.
+- A thought experiment of the document changes what a run takes: a constant, one element of a constant, a lookup, a data variable, and under `run` the settings `start`, `stop`, `dt`, `saveper`, `method`, `seed`, `rng` and `data`. Two experiments with one `id` and an experiment named `baseline` are errors. The studio and `m.explore()` make sliders of whole constants only.
+
+From the review of phase 2, in the fixes of the engine and of the files:
+
+- The stateful functions of one model add 20,000 hidden elements at most. The limit was 100,000 on `phase-2`, and 0.2.0 has none. At 20,000 a model with a dimension takes about 0.9 GB when it is compiled.
+- A value that a run gives to the order of `SMOOTHN` or `DELAYN` is the order of that run, and a simulator or a game under way refuses another order. `MIN`, `MAX` and `RAMP` give NaN for a NaN argument in every form of a run. Every number of an equation is a double. A random function outside its domain gives NaN.
+- Of a zero and a minus zero, `MIN` gives the minus zero and `MAX` the zero, on every computer. An ensemble of 1,000 runs of a model that is little but `MIN` and `MAX` takes about 20 % longer for it; a single run takes the same time.
+- A decision game with a period under one step is an error, and so is NaN in the points of a lookup, in a data value and in a list of values. `run_to_end()` of a simulator and a decision game refuse a horizon of more than the 100,000,000 values that a run saves.
+- An equation of a model in JSON is nested at most 100 levels deep and has at most 250 terms on the way to one value (IR-DOC-5). SD-Markdown has no such number, so a sum of 300 terms runs from text and is refused by `save("m.json")`, by `to_xmile()` and by `to_pysd()`.
+- `to_text()`, `to_markdown()` and `save()` refuse a method or a time unit that would read back as something else. A unit in more than 100 pairs of parentheses is a base unit of its own.
+- The Vensim reader gets limits on what it writes out for single elements, so that the first run of a file at a limit stays near 5 s and 1 GB: 20,000 parts of one variable, and 50,000 names, numbers and calls written out for a file. A large model with many such definitions may then be refused. A file with thousands of delays passes these limits and stops at its first run, at the 20,000 hidden elements.
+- In a Vensim file the name of a function that moniac does not have may have six words; with more, the line is an error. A function that gets a text in quotes stops the import, where 0.2.0 stopped at the first run.
+- `to_xmile()` refuses a model in which a variable has the name of a built-in of XMILE that the document also uses, and an equation that `read_xmile()` would not read back: one nested deeper than about 80 levels, or a sum of more than 250 terms. A flow with a `<multiplier>` gets an entry "skipped" in the import report, and the settings of the model itself override those of the file.
+- A file that is not UTF-8 is a `ParseError`, and a byte order mark is accepted.
+
+Left by the fixes for later work:
+
+- The forms of a model have no single limit for the depth of an equation. SD-Markdown takes a sum of about 320 terms, and JSON, XMILE and the document for PySD take 250. JSON takes 100 levels and XMILE about 80. `to_pysd()` refuses a longer sum with the words of the limit of JSON.
+- `INTEGER` of an infinity comes back from XMILE as NaN, and PySD stops with `ZeroDivisionError` where moniac has an infinity.
+- The time that PySD 3.15 takes to read a document more than doubles with each `SMOOTH`, `SMOOTH3`, `DELAY1` or `DELAY3` inside another one: twelve levels take 5.5 s and 0.4 GB, and fifteen more than 2 GB. The guide says so, and that a variable for each level avoids it. `to_pysd()` could make those variables itself, as it does for `VMIN` and `VMAX`.
+- `m.save()` writes SD-Markdown for every suffix but `.json`, so `m.save("m.xmile")` is a Markdown file with that name. XMILE comes from `m.to_xmile()`.
+- The text values of one message share 400 characters, so the message of an entry of the import report cuts a name of more than 200 characters and its name in moniac. The field `name` of the entry keeps the whole name.
+
+Left by the reviewers for the maintainer to weigh:
+
+- The studio page can be shown inside a frame, which `Studio.show()` relies on.
+- The Lite site lets piplite fall back to PyPI and sets `exposeAppInBrowser` for its test.
+- Pyodide, MathJax and Mermaid come from jsDelivr by exact version without a hash, and the documentation pages load Google Fonts.
+- Four workflows name their actions by tag; `release.yml` names them by commit. Nothing checks that a release tag is on `main`.
+- The script of the conformance check fetches the public models at a pinned commit, without a checksum.
+- YAML reads `start: 12:30:45` in the front matter as the number 45045.
+
 T05, split of the diagram code:
 
 - The layout keeps its methods through two mixins. There are four Python modules and three JavaScript modules more than the task named, helpers that several modules use have public names, and `package.json` is in the wheel so that Node reads the page's files as modules.
@@ -313,6 +397,9 @@ T05, split of the diagram code:
 - The 19 functions of T18 have no method forms (`x.delay_conveyor(...)`), and the prompt of `mn.llm` mentions neither them nor modules and macros.
 - `m.links()` takes 72 s for a model of 5000 variables and `m.diagram()` 85 s for one of 2000. Both are older than phase 2.
 - A unit with an unbalanced parenthesis is written into saved text that does not read back.
+- CI installs no PySD, so the tests that compare a model with PySD run on the maintainer's computer only.
+- `m.run(include_constants=True)` adds the constants to the table one column at a time, and pandas warns of a fragmented frame when a model has hundreds of them.
+- A variable built with the Python API without `dims=` gets the dimensions of its equation in time that grows with the model: 4,000 such variables take 0.7 s with one dimension, and 7 s when each has a dimension of its own. A model from a file names the dimensions of every variable.
 - The stock-and-flow diagram on the catalog page of `stock_management` is small at the width of a page, because the other three stages stand beside it as boxes. A Korean chart shows a unit in Korean only where moniac knows the word, so some units mix the two languages (`tasks/일`).
 - The place of a loop marker in a diagram is chosen among candidates that tie, so one last digit of a sum can still move it. `math.fsum` makes the sums the same under every Python; choosing by whole numbers would remove the tie and change many figures.
 - CI runs the tests under four versions of Python. A worker's own checks ran under one, and both failures of the second round showed under another: run the oldest and the newest before a merge.
@@ -326,4 +413,4 @@ The specification marks eleven rules as provisional. They describe what moniac d
 
 1. Set it up as the [development guide](Development-Guide) describes, switch to `phase-2` and run the tests once.
 2. Open the repository in [Claude Code](https://code.claude.com/docs/en/setup). It reads `CLAUDE.md`, which points to the plan, the decisions and the rules.
-3. Look at the tables under "In progress". Every task of phase 2 is on `phase-2` with the fixes of its reviews: the first four, T18, T17, T11 with the import of `:MACRO:`, and T10 with its two follow-ups. No worker is running, and no branch waits to be merged. The security review of phase 2 started on 23 December 2026 on the maintainer's computer. Its reports are not in the repository; what it finds is recorded in the task documents on `phase-2` when it is done. What waits for the maintainer is under "Waiting for a decision", first of all the patch release of 0.2.0. The task files of T10 and T11 list what the reviews found, with what happens now.
+3. Look at the tables under "In progress". Every task of phase 2 is on `phase-2` with the fixes of its reviews: the first four, T18, T17, T11 with the import of `:MACRO:`, and T10 with its two follow-ups. The security review of phase 2 is done; the section on it says what it found, and its record is in `docs/blueprint/reviews/` on `phase-2`. Its fixes are merged, for all three areas. What waits for the maintainer is under "Waiting for a decision", first of all the patch release of 0.2.0. The task files of T10 and T11 list what the reviews found, with what happens now.

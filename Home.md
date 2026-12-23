@@ -12,7 +12,7 @@ As of 23 December 2026:
 |---|---|
 | Published | [0.2.0](https://pypi.org/project/moniac/0.2.0/), on 22 December 2026. It carries the fixes of a security review, so 0.1.0 users should upgrade |
 | Before that | [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
-| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, modules and macros, the structure catalog, more built-in functions, XMILE, dimensions in the importers, practice in the browser, the split of the diagram code and the import of Vensim macros are merged, with the fixes of their reviews. A security review of phase 2, which started on 23 December 2026, comes before the release |
+| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, modules and macros, the structure catalog, more built-in functions, XMILE, dimensions in the importers, practice in the browser, the split of the diagram code and the import of Vensim macros are merged, with the fixes of their reviews. A security review of phase 2 ran on 23 December 2026, and its fixes are merged as well |
 
 [Status and next steps](Status-and-Next-Steps) has the details.
 
