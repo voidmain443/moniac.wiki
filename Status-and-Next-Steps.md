@@ -1,15 +1,14 @@
 [한국어](현재-상태와-다음-작업)
 
-The state on 23 December 2026. Change this page whenever the state changes.
+The state on 24 December 2026. Change this page whenever the state changes.
 
 ## Where things are
 
 | Place | Contents |
 |---|---|
 | PyPI | 0.3.0, published on 23 December 2026 |
-| `main` | 0.3.0 |
-| `phase-1` | 0.2.0 as it was released. The branch has done its work |
-| `phase-2` | 0.3.0 as it was released, the same commit as `main` (`a6174c1`). The branch has done its work, and new work starts from `main` |
+| `main` | 0.3.0, commit `a6174c1` |
+| Other branches | None. `phase-1` and `phase-2` were deleted on 24 December 2026, after the release of 0.3.0, together with the workers' branches and worktrees on the maintainer's computer. `main` holds every commit of them, and the tags `v0.2.0` and `v0.3.0` mark where the two ended. The sections below name `phase-2` as the working branch of that time. New work starts from `main`, on a branch of its own |
 | Documentation site | The contents of `main`: 0.3.0 |
 
 The last full check before the release of 0.2.0 passed: 1866 tests, every rule of the specification, the practice notebooks, the lowest supported versions and both documentation sites. The conformance check gave the same result as before for all 173 test models, 47 of them passing. CI passed all 14 jobs on the released commit: the tests on Linux, macOS and Windows, the calls to the data services and the check of outside links.

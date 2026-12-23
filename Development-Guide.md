@@ -101,6 +101,6 @@ Phase 1 was built by Claude workers in [Orca](https://github.com/stablyai/orca),
 1. The brief is the task's specification plus the rules in [`docs/blueprint/tasks/README.md`](https://github.com/voidmain443/moniac/blob/main/docs/blueprint/tasks/README.md).
 2. Tasks that change the same part of the code run one after the other, such as T10 and T11.
 3. Branches are merged one at a time. After each merge, regenerate the generated pages and run the checks again. Conflicts appear mostly in `CHANGELOG.md`, `CONTRIBUTING.md`, `pyproject.toml`, `scripts/gen_api_docs.py` and the two `mkdocs` files.
-4. A problem found while merging goes back to the worker that knows the code. When its branch is merged and checked, close the worker and keep the branch.
+4. A problem found while merging goes back to the worker that knows the code. When its branch is merged and checked, close the worker and keep the branch until the release. After the release, the merged branches and their worktrees are deleted when the maintainer says so: see [Releasing](Releasing).
 
 `CLAUDE.md` in the repository gives Claude Code these rules, and the rule that only the maintainer decides on pushes to `main` and releases.
