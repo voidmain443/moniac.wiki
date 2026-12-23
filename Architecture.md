@@ -21,7 +21,7 @@ flowchart TB
 4. `core/compiler.py` writes one Python function for the whole model, which NumPy evaluates for all runs at once. `m.source()` shows this code and `m.explain()` shows the plan behind it.
 5. `core/integrator.py` steps the model with Euler, RK2, RK4 or one of SciPy's adaptive solvers. A single run comes back as a pandas DataFrame with a `.sd` accessor, and many runs as an `Ensemble`. Both convert to polars and xarray.
 
-The [specification](https://github.com/voidmain443/moniac/blob/phase-2/docs/en/spec/index.md) defines each of these steps.
+The [specification](https://github.com/voidmain443/moniac/blob/main/docs/en/spec/index.md) defines each of these steps.
 
 ## Layers
 

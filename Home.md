@@ -10,9 +10,9 @@ As of 23 December 2026:
 
 | State | Version |
 |---|---|
-| Published | [0.2.0](https://pypi.org/project/moniac/0.2.0/), on 22 December 2026. It carries the fixes of a security review, so 0.1.0 users should upgrade |
-| Before that | [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
-| In progress | 0.3, on the branch [`phase-2`](https://github.com/voidmain443/moniac/tree/phase-2): named dimensions, modules and macros, the structure catalog, more built-in functions, XMILE, dimensions in the importers, practice in the browser, the split of the diagram code and the import of Vensim macros are merged, with the fixes of their reviews. A security review of phase 2 ran on 23 December 2026, and its fixes are merged as well |
+| Published | [0.3.0](https://pypi.org/project/moniac/0.3.0/), on 23 December 2026: named dimensions, modules and macros, the structure catalog, more built-in functions, XMILE, the studio for dimensions and modules, practice in the browser. It carries the fixes of the security review of phase 2, so 0.2.0 users should upgrade |
+| Before that | [0.2.0](https://pypi.org/project/moniac/0.2.0/), on 22 December 2026, and [0.1.0](https://pypi.org/project/moniac/0.1.0/), on 15 December 2026 |
+| Next | 0.4, phase 3 of the [roadmap](Roadmap): loop dominance, a validation report, system archetypes, extension packages, an open course and more models. It has not started |
 
 [Status and next steps](Status-and-Next-Steps) has the details.
 
@@ -25,5 +25,5 @@ As of 23 December 2026:
 | [Architecture](Architecture) | The path of a model from text to results, and the package layers |
 | [Decisions](Decisions) | The design decisions so far, with their reasons |
 | [Development guide](Development-Guide) | Setting up a computer, the checks, CI, generated files and writing rules |
-| [Releasing](Releasing) | How to release a version, and how the release of 0.2.0 went |
+| [Releasing](Releasing) | How to release a version, and how the releases of 0.2.0 and 0.3.0 went |
 | [Status and next steps](Status-and-Next-Steps) | What is done, what is in progress, what waits for a decision, and where to start |

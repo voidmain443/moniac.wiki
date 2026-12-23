@@ -6,7 +6,7 @@ The dates are targets and move with the number of contributors. The [roadmap in 
 |---|---|---|---|
 | 0 | 0.1.0 | Public repository, CI, PyPI release, documentation site | Released on 15 December 2026 |
 | 1 | 0.2.0 | Model IR and `m.explain()`, tests for every built-in function, conformance suite, specification 0.1, polars and xarray results, `rng` arguments, method forms, glossary | Released on 22 December 2026 |
-| 2 | 0.3, mid 2027 | Named dimensions, modules and macros, structure catalog, more built-in functions, XMILE, practice in the browser | Every task merged by 23 December 2026. A security review of the whole ran that day, and its fixes are merged. The open items of the status page and the release remain |
+| 2 | 0.3.0 | Named dimensions, modules and macros, structure catalog, more built-in functions, XMILE, practice in the browser | Released on 23 December 2026 |
 | 3 | 0.4, late 2027 | Loop dominance, validation report, system archetypes, extension packages, experimental JAX engine, open course, teaching models, more economic models and data sources | Planned |
 | 4 | 1.0, end of 2027 | Stable API, specification 1.0, conda-forge, pyOpenSci review, JOSS paper | Planned |
 
@@ -28,7 +28,7 @@ flowchart LR
 
 T12, T50 and T05 depend only on finished work, so they ran beside T10. These four started on 22 December 2026 and were merged that day, after the release of 0.2.0. T11, T18, T17 and the rest of T10, which is dimensions in the Vensim and XMILE readers, followed. These later four were merged by 23 December 2026, T11 and T10 with the fixes of their security reviews.
 
-A second follow-up of T10, for what a second review of the readers found, was merged on 23 December 2026 as well. The last piece followed that day: the import of Vensim macros in T11, with the fixes of its review. What remains before 0.3 is listed under "Open in phase 2" on the [status page](Status-and-Next-Steps): four limits of the merged work. The security review of phase 2 as a whole ran on 23 December 2026, and its fixes were merged that day. When the release comes is the maintainer's decision.
+A second follow-up of T10, for what a second review of the readers found, was merged on 23 December 2026 as well. The last piece followed that day: the import of Vensim macros in T11, with the fixes of its review. The security review of phase 2 as a whole ran on 23 December 2026, and its fixes were merged that day. Two follow-ups came after it: the studio for dimensions and modules, and the modules, macros and non-negative stocks of XMILE. Phase 2 was released as 0.3.0 that day (decision 26). What is open after it is on the [status page](Status-and-Next-Steps).
 
 | Task | What it adds |
 |---|---|
@@ -50,4 +50,4 @@ Phase 3 turns moniac from a modelling tool into one that explains and checks mod
 
 Phase 4 makes the API stable, completes specification 1.0 and publishes version 1.0. [Vision and direction](Vision-and-Direction) lists what it needs.
 
-Every task has a specification with its scope, files, acceptance criteria and checks in [`docs/blueprint/tasks`](https://github.com/voidmain443/moniac/tree/phase-2/docs/blueprint/tasks). The [1.0 design](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/design-1.0.ko.md), in Korean, explains the reasons behind the phases.
+Every task has a specification with its scope, files, acceptance criteria and checks in [`docs/blueprint/tasks`](https://github.com/voidmain443/moniac/tree/main/docs/blueprint/tasks). The [1.0 design](https://github.com/voidmain443/moniac/blob/main/docs/blueprint/design-1.0.ko.md), in Korean, explains the reasons behind the phases.

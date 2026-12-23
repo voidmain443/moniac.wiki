@@ -1,6 +1,6 @@
 [한국어](결정-기록)
 
-Design decisions so far. The Korean design document keeps them with more context in [section 10](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/design-1.0.ko.md).
+Design decisions so far. The Korean design document keeps them with more context in [section 10](https://github.com/voidmain443/moniac/blob/main/docs/blueprint/design-1.0.ko.md).
 
 ## Direction, 16 December 2026
 
@@ -36,3 +36,4 @@ Design decisions so far. The Korean design document keeps them with more context
 | 23 | A key for a data service belongs to each user, and moniac ships none. `mn.data.fred` reads FRED's API with the user's key, as ECOS and KOSIS work | FRED identifies every request by a key and asks that each user of a program has their own. The download address that was read without a key turned programs away on some days |
 | 24 | The release of 0.2.0 is on hold, and phase 2 starts before it. 0.2.0 stays on the branch `phase-1`; phase 2 is collected on `phase-2` | The maintainer's choice on 22 December 2026. It replaces the order of decision 17 |
 | 25 | Before 0.2.0 goes out, the whole package gets a security review and a check of how equations compute. 0.2.0 was released with the fixes on 22 December 2026, which ends the hold of decision 24. The branches of phase 2 are merged after the release and become 0.3 | The maintainer asked that what goes to PyPI is moniac's own code, working, and that each person connects outside services with their own key. What the review found is in 0.1.0 as well, so 0.1.0 users should upgrade |
+| 26 | Phase 2 is released as version 0.3.0 on 23 December 2026, with the follow-up of T12 in it: non-negative stocks, modules and macros of XMILE. Before the release the work fixes what gives wrong numbers and what a security review finds, and the speed of large models is left for later | The maintainer's choice on 23 December 2026: wrong numbers come first, and the way to a release stays short. What was left is under "Small follow-ups" in the task overview |

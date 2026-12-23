@@ -32,21 +32,21 @@ moniac's own ground is modelling in the style of NumPy, economic models with off
 
 ## Becoming a standard
 
-A standard tool has to be easy to start with, ready to teach from, and precise enough for other tools to refer to. The table compares version 0.2.0 with the direction of each area; the numbers are tasks on the [roadmap](Roadmap).
+A standard tool has to be easy to start with, ready to teach from, and precise enough for other tools to refer to. The table compares version 0.3.0 with the direction of each area; the numbers are tasks on the [roadmap](Roadmap).
 
-| Area | In 0.2.0 | Direction |
+| Area | In 0.3.0 | Direction |
 |---|---|---|
-| First steps | Installation with pip or uv, a getting-started page, three practice notebooks | Practice in the browser and a Colab link on every practice page (T50) |
-| Teaching | How-to guides, decision games for a class, a glossary of 141 terms | An open course with exercises that check the answers and solutions for teachers (T53), classic teaching models (T54), system archetypes (T19) |
-| Model language | Variables, equations and functions with memory, in Python and SD-Markdown | Named dimensions (T10), modules and macros (T11), a catalog of structures (T17) |
+| First steps | Installation with pip or uv, a getting-started page, three practice notebooks that also run in the browser, each with a Colab link | Practice guides 4–8 |
+| Teaching | How-to guides, decision games for a class, a glossary of 146 terms | An open course with exercises that check the answers and solutions for teachers (T53), classic teaching models (T54), system archetypes (T19) |
+| Model language | Variables, equations and functions with memory, named dimensions, modules and macros, in Python and SD-Markdown; a catalog of nineteen standard structures | Dimensions for lookups and data variables, subranges and mappings between dimensions |
 | Analysis | Feedback loops, equilibria, sensitivity, calibration, policy optimisation, extreme-condition tests | Loop dominance (T25), one validation report (T19), calibration with gradients and Bayesian methods on JAX (T29) |
 | Economics | Models such as Solow, Goodwin, Keen and Godley-Lavoie, with data from four statistical services | Business cycles and growth (T20), stock-flow consistent models (T21), finance (T22), Korean population, pensions and household debt (T23) |
-| Exchange | Vensim `.mdl` import | XMILE in both directions and a bridge to PySD (T12) |
-| Specification | Version 0.1, with a conformance suite | Version 1.0, which other tools can implement |
+| Exchange | Vensim `.mdl` import with subscripts and macros, XMILE in both directions, a bridge to PySD | Conveyor and queue stocks and arrayed graphical functions of XMILE |
+| Specification | Version 0.2 with 202 rules, and a conformance suite | Version 1.0, which other tools can implement |
 | Other fields | Models in one's own files | Extension packages that register models, structures and functions (T28) |
 | Recognition | PyPI and the documentation site | conda-forge, a pyOpenSci review and a JOSS paper (T40), talks at system dynamics and SciPy conferences, pilot classes |
 
-Dimensions, modules and practice in the browser come before the JAX engine: courses and textbooks need them, and speed is not the bottleneck today.
+Dimensions, modules and practice in the browser came before the JAX engine: courses and textbooks need them, and speed is not the bottleneck today.
 
 ## What 1.0 means
 

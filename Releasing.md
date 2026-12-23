@@ -74,6 +74,20 @@ Until 1.0, a new minor version may change the API, and the changelog says how.
 
 The release carries the fixes of the security review (decision 25), which concern 0.1.0 as well. 0.1.0 stays on PyPI and is not yanked.
 
+## The release of 0.3.0
+
+0.3.0 went out on 23 December 2026 from commit `a6174c1` (decision 26).
+
+| Step | What happened |
+|---|---|
+| Checks before | 4778 tests on the maintainer's computer, the conformance check, the 335 tests that compare with PySD and the six practice notebooks in a browser. CI started by hand on `phase-2`: all 14 jobs passed |
+| `main` | Fast-forward from `20eb232`. The 12 jobs of CI that a push starts passed (run 51352752833) and the documentation site was deployed: the home pages, the roadmap, the structure catalog and the import guide show the new contents, and the Lite site holds the 0.3.0 wheel. The `Lite` workflow ran for the first time and passed (run 51352752814) |
+| Tag | `v0.3.0`. The Release workflow passed (run 51356626551): the tests, the build, the install of the wheel outside the source tree, the publication and the GitHub release |
+| PyPI | The wheel and the source archive have the same SHA-256 as the files built from the commit on the maintainer's computer |
+| After | Installed from PyPI into clean environments, with uv and with pip: `pip install moniac` gives 0.3.0. Checked there: the version, the 13 library models, the 19 structures, a model with dimensions that is saved as XMILE and read back, a structure of the catalog and the message for a missing key. The GitHub release holds the changelog section |
+
+The release carries the fixes of the security review of phase 2. 32 of its 51 findings concern 0.2.0 as well, so 0.2.0 users should upgrade. 0.2.0 and 0.1.0 stay on PyPI and are not yanked.
+
 ## Settings
 
 | Service | Setting |

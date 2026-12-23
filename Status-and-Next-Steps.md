@@ -6,13 +6,13 @@ The state on 23 December 2026. Change this page whenever the state changes.
 
 | Place | Contents |
 |---|---|
-| PyPI | 0.2.0, published on 22 December 2026 |
-| `main` | 0.2.0 |
+| PyPI | 0.3.0, published on 23 December 2026 |
+| `main` | 0.3.0 |
 | `phase-1` | 0.2.0 as it was released. The branch has done its work |
-| `phase-2` | The working branch: 0.2.0 and every task of phase 2, which are the first four, the four of its second round and the import of Vensim's macros. The fixes of their reviews, of the second review of the importers and of the review of the macro reader are in it, and so are the fixes of the review of phase 2 as a whole, for all three of its areas. The last merge was on 23 December 2026 |
-| Documentation site | The contents of `main`: 0.2.0 |
+| `phase-2` | 0.3.0 as it was released, the same commit as `main` (`a6174c1`). The branch has done its work, and new work starts from `main` |
+| Documentation site | The contents of `main`: 0.3.0 |
 
-The last full check before the release passed: 1866 tests, every rule of the specification, the practice notebooks, the lowest supported versions and both documentation sites. The conformance check gave the same result as before for all 173 test models, 47 of them passing. CI passed all 14 jobs on the released commit: the tests on Linux, macOS and Windows, the calls to the data services and the check of outside links.
+The last full check before the release of 0.2.0 passed: 1866 tests, every rule of the specification, the practice notebooks, the lowest supported versions and both documentation sites. The conformance check gave the same result as before for all 173 test models, 47 of them passing. CI passed all 14 jobs on the released commit: the tests on Linux, macOS and Windows, the calls to the data services and the check of outside links.
 
 The working branch passed the same checks after the merges: 2536 tests, the 155 rules of specification 0.2, the types, the package layers and both documentation sites. The six practice notebooks ran in the JupyterLite site of the documentation, in a browser. The conformance check covers XMILE files as well since T12: of 283 test models 123 pass, 12 differ and 143 use what moniac does not read yet, mostly subscripts. CI passed all 14 jobs on `phase-2` at commit `25d0513`: the tests on Linux, macOS and Windows, the lowest supported versions, the notebooks, the calls to the data services and the links.
 
@@ -27,6 +27,23 @@ The import of Vensim's macros was merged after that, as the last task of the rou
 The review of phase 2 as a whole read that commit, and the fixes of its third area were merged the same day. The checks passed again under the same versions: 4182 tests, and 381 tests that name the 199 rules, of which 11 are provisional. The conformance check gave the same numbers. CI passed all 14 jobs on `phase-2` at commit `ecd2a5b`.
 
 The fixes of the other two areas followed that day in three merges: the numbers and the runs of the engine, then its readers, units and messages, then the files in and out. The checks passed again after each merge under the same versions. With three fixes that followed the last merge there are 4605 tests, and 434 tests that name the 202 rules, of which 11 are provisional. The conformance check gave the same numbers. CI passed all 14 jobs on `phase-2` at commit `aa51a0e`.
+
+The two follow-ups of phase 2 were merged on 23 December 2026 as well, the studio and then XMILE, each with the fixes of its checks. The checks passed on the commit that became 0.3.0: 4778 tests, and 435 tests that name the 202 rules, of which 11 are provisional; the types, the package layers, the links and both documentation sites; and the six practice notebooks in the JupyterLite site, in a browser. In the conformance check 187 of the 283 test models pass, 17 differ and 71 use what moniac does not read yet. CI passed all 14 jobs on `phase-2` at that commit (run 51348005177). On `main` the 12 jobs that a push starts passed (run 51352752833); the other two, the calls to the data services and the check of outside links, run by hand and on Mondays.
+
+## What 0.3.0 adds
+
+- Named dimensions: `mn.Dim`, variables over dimensions in Python and in SD-Markdown, results by element, and the library model `regional_migration`
+- Modules and macros: `mn.Module`, the `module` and `macro` blocks of SD-Markdown, and members named by a path such as `retailer.orders`
+- `moniac.patterns`: nineteen standard structures, each of them one line of a model, with a catalog in the documentation
+- Nineteen more built-in functions, among them conveyor and queue delays, allocation by priority and functions over a dimension
+- XMILE: `mn.read_xmile` and `m.to_xmile()` with dimensions, modules, macros and non-negative stocks, a report of what an import left out or changed, and `m.to_pysd()` with the extra `interop`
+- The Vensim reader reads subscripts and macros
+- The studio draws variables with dimensions and modules, and runs a thought experiment by its id
+- The practice notebooks run in the browser, in a JupyterLite site inside the documentation, and each has a Colab link
+- Specification 0.2 with 202 rules, a glossary of 146 terms and 13 library models
+- The fixes of the security review of phase 2 and of the reviews of its tasks. 32 of the 51 findings of that review are faults of 0.2.0 too, so 0.2.0 users should upgrade
+
+The [changelog](https://github.com/voidmain443/moniac/blob/main/CHANGELOG.md) has the full list. Its section for 0.3.0 begins with the six things that someone who comes from 0.2.0 may notice.
 
 ## What 0.2.0 adds
 
@@ -60,7 +77,7 @@ A check of how equations compute came with the review. Every value is now an IEE
 
 Known and not changed: a model can ask for more work than a computer finishes (a run of 10 ** 12 steps), so models from people you do not know should run with a time limit, and some malformed files end in a plain Python error where a `MoniacError` belongs.
 
-## In progress: phase 2
+## Phase 2, released as 0.3.0
 
 The first four tasks are merged. They started on 22 December 2026, each with a worker in a worktree and branch of its own, and were merged that day after the release, one at a time and with all checks after each merge. The branches start from the commit before the security review, and each changed files that the review's fixes changed too, so each merge kept the fixes: the tests in `tests/test_hardening.py`, `tests/test_data_sources.py` and `tests/spec/test_spec_semantics.py` fail if one is lost.
 
@@ -101,7 +118,7 @@ Reading each of them before its merge found what follows. Each is fixed in its m
 | T17 | With Korean as the language, a causal loop diagram of a model showed English names where the stock-and-flow diagram shows Korean labels. This is older than T17 | A causal loop diagram of a model shows labels in the language of the diagram |
 | T17 | One loop marker in one diagram of the catalog stood in another place under Python 3.11 than under Python 3.12 and later, whose built-in `sum` rounds floats in another way. CI failed on its two Python 3.11 jobs | The layout sums with `math.fsum` (`caa163b`), and a diagram is the same under every supported Python |
 
-A security review of the T11 merge followed. It found no code execution, no file access and no HTML injection, and it confirmed ten problems, each with a reproduction. All ten are fixed on `phase-2` (`5aaec7a`), each with a rule and tests, and none of it was in a published version. [The task file](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/tasks/T11-modules-macros.md) lists all ten and what happens now.
+A security review of the T11 merge followed. It found no code execution, no file access and no HTML injection, and it confirmed ten problems, each with a reproduction. All ten are fixed on `phase-2` (`5aaec7a`), each with a rule and tests, and none of it was in a published version. [The task file](https://github.com/voidmain443/moniac/blob/main/docs/blueprint/tasks/T11-modules-macros.md) lists all ten and what happens now.
 
 | Kind | What the review found | Now |
 |---|---|---|
@@ -150,7 +167,7 @@ Probing the merges of 23 December 2026 found four more things. Each is fixed on 
 
 A second review read the fixes of T10 item 6 after the merge (`de89efc..54caae9`) and probed them. It found no code execution, no access to files or to the network and nothing that got a document type or an entity through. It found no regression either: the conformance numbers are the same, and so are 291 files read with the code before the fixes and after.
 
-It confirmed 25 findings, each with a reproduction, most of them on lines older than the fixes. Seven are in version 0.2.0 too: see "Waiting for a decision". Two were faults of the engine and are fixed by the limit SEM-DIM-8 above. One, the memory that the saved values of a run take, stands as it is until its limit is decided. The other 22 are fixed: the second follow-up on the branch of T10 was merged on 23 December 2026 (`81b9511`), with the fixes of five more findings that came up while it was built. [The task file](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/tasks/T10-subscripts.md) lists all 25.
+It confirmed 25 findings, each with a reproduction, most of them on lines older than the fixes. Seven are in version 0.2.0 too: see "Waiting for a decision". Two were faults of the engine and are fixed by the limit SEM-DIM-8 above. One, the memory that the saved values of a run take, stands as it is until its limit is decided. The other 22 are fixed: the second follow-up on the branch of T10 was merged on 23 December 2026 (`81b9511`), with the fixes of five more findings that came up while it was built. [The task file](https://github.com/voidmain443/moniac/blob/main/docs/blueprint/tasks/T10-subscripts.md) lists all 25.
 
 | Kind | What the review found |
 |---|---|
@@ -179,25 +196,45 @@ An independent review read the first build before the merge. It found no code, f
 
 After the follow-up a call in a macro means one thing, by a table of the guide, or it is an error. A macro named `GAME` is called, and a table or an input with the name of another macro is a `ParseError` with its line. Text that moniac's equations take and Vensim does not have is a `ParseError` that says what Vensim writes instead: `#` outside quotes, `**`, `==`, `1_000` and the words `if`, `and`, `or`, `not`.
 
-What the reader writes for macros is counted before it is written, so the descriptions and units that outputs repeat stay inside the 5,000,000 characters of a file. The check of macros takes time in proportion to the model, messages show a piece of what a file holds, and the errors of the table are errors of moniac's. SD-Markdown refuses a dimension whose line does not read back, such as one with the element `sou(th` (LANG-LIMIT-1). The limits of SEM-MACRO-3 stand as they were, and the section on limits of the [import guide](https://github.com/voidmain443/moniac/blob/phase-2/docs/en/howto/import-vensim.md) lists what a file at each limit costs. The task file of T11 says for each finding what happens now.
+What the reader writes for macros is counted before it is written, so the descriptions and units that outputs repeat stay inside the 5,000,000 characters of a file. The check of macros takes time in proportion to the model, messages show a piece of what a file holds, and the errors of the table are errors of moniac's. SD-Markdown refuses a dimension whose line does not read back, such as one with the element `sou(th` (LANG-LIMIT-1). The limits of SEM-MACRO-3 stand as they were, and the section on limits of the [import guide](https://github.com/voidmain443/moniac/blob/main/docs/en/howto/import-vensim.md) lists what a file at each limit costs. The task file of T11 says for each finding what happens now.
 
 Reading the merged code found one thing more, fixed on `phase-2` (`8f40388`): in a macro, a function whose name has several words was refused as text of Python when the file wrote it in lower case, as in `if then else(...)`.
 
 The [Roadmap](Roadmap) explains the order.
 
-Open in phase 2:
+Two workers took the open items of phase 2 on 23 December 2026 on the maintainer's computer, each in a worktree and a branch of its own. Both branches were merged that day, one at a time and with the checks after each merge.
 
-- The studio draws no chart and no slider for a variable with dimensions, and it draws the variables of a module one by one, without the module's box. Lookups and data variables cannot have dimensions.
-- XMILE has no modules and macros: `to_xmile()` refuses such a model and says how to save it. The XMILE reader skips conveyor and queue stocks.
-- Non-negative stocks of XMILE are not implemented, so a typical Stella file loads with entries marked "skipped" in its import report.
-- The practice notebooks ran in the JupyterLite site with a browser on one computer. Nothing was run in Google Colab, and the `Lite` workflow runs for the first time when it reaches `main`.
-- The security review of phase 2 is done, and its fixes are merged. The next section says what it found. The limits that the fixes chose wait for the maintainer, under "Waiting for a decision".
+| Branch | Merged as | What it brought |
+|---|---|---|
+| `p2-studio-dims-modules` | `7eb9500` | The studio draws a variable with dimensions as one chart with a line for each element and gives a constant with dimensions a slider for each element. It runs a thought experiment by its id with everything that the experiment changes, and draws a frame around each module, which closes to a box and opens again. Two older faults went with it: a double click on a slider puts the default value back, and the server answers a request for `/favicon.ico` |
+| `p2-xmile-stocks-modules` | `222d23b`, and `150d764` after its second review | `mn.read_xmile` limits the outflows of non-negative stocks as XMILE defines it and reads modules and macros, and `m.to_xmile()` writes modules and macros |
 
-Two workers started on the first three items on 23 December 2026 on the maintainer's computer, each in a worktree and a branch of its own: `p2-studio-dims-modules` (the studio) and `p2-xmile-stocks-modules` (modules, macros and non-negative stocks of XMILE). Their work reaches GitHub when it is merged.
+The check of the studio branch found one case of other numbers, one request that ended in an error of the server and several steps whose time grew with the square of the model, all fixed on `phase-2` (`626b943`, `69105d7`, `943a82a`). An experiment that sets one element of a constant whose value is an equation, and then a constant of that equation, ran with other numbers than `m.experiment()`: the page sent both as sliders, in the order of the page. A constant that is an equation has no slider now, and the server gives it the values that the experiment leaves it with. A request for a column with a blank in its name ended in an error of the server in a large model. The start read the values of all constants for each constant with dimensions: 2,000 constants with a dimension each took 9.7 s to open and take 0.05 s. A call of `Simulator.set` that was refused at a later key kept the keys before it, in 0.2.0 too; a call takes all its keys or none now.
+
+The XMILE branch had two reviews. The first one read the code against what the branch said it does, and found numbers that changed without an error. Saved as XMILE and read back, a variable named like a built-in of XMILE inside a module or a macro gave 6.0 for 6.28, and a macro named like a function of XMILE gave 13 for 4. A one-way flow that a `<connect>` feeds stayed negative, so that a non-negative stock went down to -8. The writer now refuses such names with a `ModelError`, and the flow is read as `MAX(input, 0)`.
+
+The second review gave the reader and the writer hostile files. It found no way to run code or to open a file, and no wrong number. It found small files that cost much in the new code, which are fixed.
+
+| Found | Now |
+|---|---|
+| The limit of a non-negative stock was counted once for each outflow and written once for each of its elements: one stock with 50 outflows of 100 elements, 241 KB, first ran in 5.8 s with 1.2 GB | It is counted for each element, and such a file is refused |
+| A long name was kept again for every variable, connect and entry of the report: 226 KB were saved as 201 MB of JSON | A name keeps at most 400 characters there |
+| 4,000 `<connect>`s to one stock took 8.6 s to read | They take 0.1 s |
+| Two faults of the older reader: text of many digits that is no number took the square of its length to refuse, and an arrayed auxiliary of numbers that a stock names as a flow ended in a `TypeError` | The text is refused in one pass, and the auxiliary is read as a flow |
+| `to_xmile()` wrote two macros whose names differ only in case, and a reader left them out | `to_xmile()` refuses them |
+
+Open after 0.3.0:
+
+- Lookups and data variables cannot have dimensions. Subranges and mappings between dimensions have no form in the IR.
+- The XMILE reader skips conveyor and queue stocks, the `<multiplier>` of a flow and arrayed graphical functions.
+- Nothing was run in Google Colab. The `Lite` workflow passed on its first run on `main` (run 51352752814).
+- Megabytes of XMILE can take seconds: `to_xmile()` for thousands of modules or inputs, the reader for thousands of outflows of one stock, and the first run of a module with thousands of connected inputs. Large models in the studio have such steps too. No number is wrong there; the small follow-ups of the task overview give the times.
+- The decisions and limits that the workers and the merges chose wait for the maintainer, under "Waiting for a decision".
+- Phase 3 has not started. It starts on the maintainer's word.
 
 ## The review of phase 2 on 23 December 2026
 
-Phase 2 got a security review of its own before 0.3, as 0.2.0 did. Three reviewers read commit `6902fba` without changing it, each one area: the code that computes a model, the files in and out, and what reaches a page, a site or CI. Each finding has a reproduction, which was run again before the finding was recorded. [The record](https://github.com/voidmain443/moniac/blob/phase-2/docs/blueprint/reviews/2026-12-23-phase-2-review.md) in the repository lists every finding with its smallest input, whether 0.2.0 has it too, and what was decided for it.
+Phase 2 got a security review of its own before 0.3, as 0.2.0 did. Three reviewers read commit `6902fba` without changing it, each one area: the code that computes a model, the files in and out, and what reaches a page, a site or CI. Each finding has a reproduction, which was run again before the finding was recorded. [The record](https://github.com/voidmain443/moniac/blob/main/docs/blueprint/reviews/2026-12-23-phase-2-review.md) in the repository lists every finding with its smallest input, whether 0.2.0 has it too, and what was decided for it.
 
 What held: no text of a model ran code, read or wrote a file, or reached the generated program outside the whitelist. No file made moniac open another file, a socket or a process. No markup of a model reached a page, and the studio's server answered this computer only, and only with the token.
 
@@ -243,13 +280,25 @@ The FRED function was checked against the format that FRED documents and against
 
 1. Whether CI may call FRED and KOSIS every week. It does so when the repository has secrets named `FRED_API_KEY` and `KOSIS_API_KEY`, each with the maintainer's own key (`gh secret set FRED_API_KEY`). Read FRED's terms of use first.
 2. Whether the `pypi` environment on GitHub gets a required reviewer. Without one, the push of a `v*` tag publishes at once.
-3. Whether version 0.2.0 gets a patch release before 0.3. The reviews of phase 2 found faults that 0.2.0 has too. None of them runs code or reads a file. On `phase-2` the fixes stand among the changes of phase 2, so a patch release needs them moved onto 0.2.0 one by one.
+3. Whether version 0.2.0 gets a patch release. The reviews of phase 2 found faults that 0.2.0 has too. None of them runs code or reads a file. Version 0.3.0 holds the fixes among the changes of phase 2, so a patch release needs them moved onto 0.2.0 one by one. Without one, 0.2.0 users get the fixes by upgrading to 0.3.0.
    - Fixed on `phase-2`. A model whose title or a name has 72 letters or more and ends in ` ---` is saved as Markdown that reads back with other settings, and a title built for it adds definitions to the model. The order of `SMOOTHN` and `DELAYN` has no limit, and an order of infinity ends in `OverflowError`. In a Vensim file a name in quotes replaces the same text outside quotes, some passes take time that grows with the square of the file, and a time setting that is not finite is accepted.
    - Fixed on `phase-2` as well, by the second follow-up of T10. `to_markdown()` leaves out a flow that a stock names from its side, so a model made with `m.stock("a", 25, outflows=["out"])` is saved as a model whose stock does not change. Digits other than 0 to 9 are read as numbers in SD-Markdown and in Vensim files. A chain of comparisons in a Vensim file is read as SD-Markdown defines one. The front matter lets errors of YAML through, and aliases in it grow when the model is written as JSON. A file at the limits of nesting ends in `RecursionError` when the caller is deep. An IR document ends in `OverflowError` for a setting of 400 digits and in `ValueError` for a lookup without points.
    - Fixed on `phase-2` as well, by the follow-up of the macro reader. In a Vensim file `#` starts a comment in an equation, so `y = 5 # + Time` is read as 5 without a word.
    - Found by the review of phase 2 as a whole: 32 of its 51 findings are in 0.2.0 too, a few of them counted in two areas. All of them are fixed on `phase-2`. Three are wrong numbers: the order of `SMOOTHN` and `DELAYN` that a run gives is ignored, `MIN`, `MAX` and `RAMP` differ between a single run and an ensemble for NaN, and a whole number in a call is an integer. The rest are errors that are not moniac's, messages as long as the input, small inputs that take seconds, and documents that say what the code does not do. The security finding, control characters that reach the terminal, is among them.
-4. When 0.3 is released. Every task of phase 2 and the fixes of its review are on `phase-2`, where the version is still 0.2.0. The release can wait for the items under "Open in phase 2", or come first with those limits named in the changelog. A release is a push of `main` and of a `v*` tag, and the maintainer approves each of them.
-5. The decisions of phase 2 below. Each describes how the code on `phase-2` works now; a "no" means a change before 0.3.
+4. When phase 3 starts, and with which task. Version 0.3.0 was released on 23 December 2026 (decision 26), and nothing of phase 3 has started. The [roadmap](Roadmap) lists its tasks.
+5. The decisions of phase 2 below. Each describes how 0.3.0 works; a "no" means a change in a later version.
+
+From the two follow-ups of 23 December 2026:
+
+- In the studio a constant whose value is an equation has no slider, with or without dimensions; an experiment still sets it. A request names a column exactly as the run does, and the server keeps the own baseline of one experiment.
+- `Simulator.set` takes all the keys of a call or none.
+- A non-negative stock of XMILE limits its outflows in the order in which the stock lists them: `MIN(equation, stock / DT - earlier outflows)`. The formula of section 4.8.4 of the standard says `MAX`, which is read as `MIN`. Inflows are not counted, where Stella counts them. An inflow that can be negative is not limited, with an entry that `strict=True` refuses. The adaptive methods refuse a model with such a limit, and `read_xmile` has no argument that turns the limit off.
+- A non-negative stock that starts below zero. XMILE 1.0 says nothing about it, and moniac applies the limit as it stands: a two-way outflow runs backwards in the first step and takes from the stock that it fills, so a stock at -10 with an outflow of 4 into a stock at 100 gives 0 and 90. The guide says so. The report has a `skipped` entry only where the stock that is filled is non-negative too. An entry for every such start, or a limit of zero for such a stock, is the alternative.
+- What the limits of non-negative stocks write counts against the 50,000 names, numbers and calls that a file may ask for, once for each element of an outflow that has an equation of its own. One stock with 25 outflows of 100 elements, each written element by element, is refused; it read before, and 50 such outflows took 1.2 GB.
+- An entry of the import report and the place it names keep at most 400 characters of a name, in both readers. The guide promised the whole name before.
+- `to_xmile()` refuses a name that XMILE has itself in the model of a module or in a macro, a macro named like a function or a word of XMILE (`MIN_`, `THEN`), and two macros whose names differ only in case. `to_pysd()` refuses a model with modules or macros.
+- A one-way flow that a `<connect>` feeds is `MAX(input, 0)`.
+- Two protected tests changed their statement with the XMILE branch: they said that `to_xmile()` refuses modules and macros, and say now that it writes them and that `to_pysd()` refuses them.
 
 From the merges:
 
@@ -284,7 +333,7 @@ T10, named dimensions:
 
 T12, XMILE and PySD:
 
-- Non-negative stocks: implement them, or keep reporting them. Stella marks stocks this way by default.
+- Non-negative stocks are implemented since the follow-up of 23 December 2026. The list of the two follow-ups above says how.
 - The import report has three actions (skipped, changed, ignored). `strict=True` fails on "skipped" only, and reading without it gives no warning.
 - `INT` and `MOD` follow the XMILE standard where Vensim differs.
 - Functions that XMILE lacks are written as `moniac.NAME(...)`, which other tools refuse.
@@ -389,7 +438,7 @@ T05, split of the diagram code:
 - The weekly conformance workflow runs now that it is on `main`. Check its first run.
 - `src/moniac/core/model.py` is longer than the 600 lines the code rules aim for.
 - From the review, not done: a `frame-ancestors` rule in the studio's Content-Security-Policy (it needs testing in the notebook front ends), and `MoniacError`s for the malformed files that end in a plain Python error.
-- Two faults of the studio from before T05: a double click on a slider does not restore the default value, and `/favicon.ico` answers 404.
+- Megabytes of XMILE that take seconds, and large models in the studio: the small follow-ups of the [task overview](https://github.com/voidmain443/moniac/blob/main/docs/blueprint/tasks/README.md) give the cases and the times.
 - `DecisionGame.widget()` draws an empty axes above its chart.
 - matplotlib reads a pair of `$` in a label or a unit as mathematics, and text that is no valid mathematics ends a chart in matplotlib's `ValueError`.
 - A file under every limit can still take seconds to read, and the number of steps of a run has no limit, so a model from someone you do not know still needs a time limit. The history of a `DELAY_FIXED` grows by a value for each step, and an ensemble multiplies the hidden elements of stateful functions by its runs.
@@ -411,6 +460,6 @@ The specification marks eleven rules as provisional. They describe what moniac d
 
 ## Continuing on another computer
 
-1. Set it up as the [development guide](Development-Guide) describes, switch to `phase-2` and run the tests once.
+1. Set it up as the [development guide](Development-Guide) describes and run the tests once on `main`.
 2. Open the repository in [Claude Code](https://code.claude.com/docs/en/setup). It reads `CLAUDE.md`, which points to the plan, the decisions and the rules.
-3. Look at the tables under "In progress". Every task of phase 2 is on `phase-2` with the fixes of its reviews: the first four, T18, T17, T11 with the import of `:MACRO:`, and T10 with its two follow-ups. The security review of phase 2 is done; the section on it says what it found, and its record is in `docs/blueprint/reviews/` on `phase-2`. Its fixes are merged, for all three areas. What waits for the maintainer is under "Waiting for a decision", first of all the patch release of 0.2.0. The task files of T10 and T11 list what the reviews found, with what happens now.
+3. Read "Phase 2, released as 0.3.0" and "Waiting for a decision" on this page. Everything of phase 2 is in version 0.3.0 on `main`: its tasks, the two follow-ups and the fixes of the reviews. The record of the security review is in `docs/blueprint/reviews/`, and the task files of T10, T11 and T12 list what the reviews found, with what happens now. What waits for the maintainer is the limits and behaviours that the work chose, and the start of phase 3. New work starts from `main`, on a branch of its own.
